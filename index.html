@@ -14,72 +14,60 @@
     #scannerWrapper {
       width: 100%;
       max-width: 320px;
-      height: 250px;
+      height: 230px;
       margin: 0 auto;
       border-radius: 1rem;
       position: relative;
       background: #000;
       overflow: hidden;
     }
-    #reader {
-      width: 100% !important;
-      height: 100% !important;
-      min-height: 250px !important;
-      border: none !important;
-    }
-    #reader video {
+    #reader, #nativeVideo {
       width: 100% !important;
       height: 100% !important;
       object-fit: cover !important;
       border-radius: 1rem;
     }
-
-    /* Library ke duplicate elements hidden */
     #reader__scan_region { border: none !important; width: 100% !important; height: 100% !important; }
     #reader__scan_region * { border: none !important; }
     #reader__scan_region svg, #reader__scan_region canvas { display: none !important; }
     #reader__dashboard_section_csr { display: none !important; }
 
-    /* Compact Frame Box */
+    /* Lightweight Target Frame */
     .scanner-target {
       position: absolute;
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: 200px;
-      height: 180px;
+      width: 190px;
+      height: 165px;
       pointer-events: none;
       z-index: 20;
     }
-
     .corner {
       position: absolute;
-      width: 20px;
-      height: 20px;
+      width: 18px;
+      height: 18px;
       border-color: #38bdf8;
-      filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.85));
     }
-    .top-l { top: 0; left: 0; border-top: 3.5px solid #38bdf8; border-left: 3.5px solid #38bdf8; border-top-left-radius: 6px; }
-    .top-r { top: 0; right: 0; border-top: 3.5px solid #38bdf8; border-right: 3.5px solid #38bdf8; border-top-right-radius: 6px; }
-    .bot-l { bottom: 0; left: 0; border-bottom: 3.5px solid #38bdf8; border-left: 3.5px solid #38bdf8; border-bottom-left-radius: 6px; }
-    .bot-r { bottom: 0; right: 0; border-bottom: 3.5px solid #38bdf8; border-right: 3.5px solid #38bdf8; border-bottom-right-radius: 6px; }
+    .top-l { top: 0; left: 0; border-top: 3px solid #38bdf8; border-left: 3px solid #38bdf8; border-top-left-radius: 6px; }
+    .top-r { top: 0; right: 0; border-top: 3px solid #38bdf8; border-right: 3px solid #38bdf8; border-top-right-radius: 6px; }
+    .bot-l { bottom: 0; left: 0; border-bottom: 3px solid #38bdf8; border-left: 3px solid #38bdf8; border-bottom-left-radius: 6px; }
+    .bot-r { bottom: 0; right: 0; border-bottom: 3px solid #38bdf8; border-right: 3px solid #38bdf8; border-bottom-right-radius: 6px; }
 
-    /* Laser Sweep Line */
     @keyframes scanLaser {
-      0% { top: 4%; opacity: 0.25; }
-      50% { opacity: 1; }
-      100% { top: 94%; opacity: 0.25; }
+      0% { transform: translateY(6px); }
+      100% { transform: translateY(152px); }
     }
     .laser-line {
       position: absolute;
-      left: 0;
-      right: 0;
-      height: 2.5px;
-      background: linear-gradient(90deg, rgba(56,189,248,0) 0%, #38bdf8 30%, #22c55e 50%, #38bdf8 70%, rgba(56,189,248,0) 100%);
-      box-shadow: 0 0 10px 2px rgba(34, 197, 94, 0.85);
-      animation: scanLaser 1.8s ease-in-out infinite alternate;
-      z-index: 25;
-      pointer-events: none;
+      top: 0;
+      left: 4px;
+      right: 4px;
+      height: 2px;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+      animation: scanLaser 1.6s ease-in-out infinite alternate;
+      will-change: transform;
     }
   </style>
 </head>
@@ -109,30 +97,40 @@
 
   <!-- 2. MAIN APPLICATION -->
   <div id="appContainer" style="display: none;">
-    <header class="bg-blue-900 text-white px-4 py-3 shadow sticky top-0 z-40 flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
-        <img src="https://www.intellismartinfra.in/_nuxt/img/new_logo_intellismart.78cdbbb.jpg" alt="Logo" class="h-8 w-auto max-w-[100px] object-contain rounded bg-white/10 p-0.5">
-        <h1 class="text-base font-bold tracking-wide">Smart Meter QC Scanner</h1>
+    <header class="bg-blue-900 text-white px-3 py-2.5 shadow sticky top-0 z-40 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <img src="https://www.intellismartinfra.in/_nuxt/img/new_logo_intellismart.78cdbbb.jpg" alt="Logo" class="h-7 w-auto object-contain rounded bg-white/10 p-0.5 shrink-0">
+        <h1 class="text-[13px] sm:text-sm font-bold leading-tight whitespace-nowrap">Smart Meter<br>QC Scanner</h1>
       </div>
-      <div class="flex items-center gap-2">
-        <label class="bg-blue-700 hover:bg-blue-600 text-xs px-3 py-1.5 rounded-lg cursor-pointer flex items-center gap-1 font-medium transition active:scale-95 shadow">
-          📁 <span>Select CSV</span>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <!-- Download / Sync from Google Sheet Button -->
+        <button id="syncCloudBtn" onclick="syncFromGoogleSheet()" class="bg-emerald-600 hover:bg-emerald-500 text-[11px] leading-tight px-2.5 py-1 rounded-lg cursor-pointer flex items-center gap-1 font-medium transition active:scale-95 shadow whitespace-nowrap">
+          <span>☁️</span>
+          <span>Sync<br>Data</span>
+        </button>
+
+        <!-- Upload CSV to Google Sheet Button -->
+        <label class="bg-blue-700 hover:bg-blue-600 text-[11px] leading-tight px-2.5 py-1 rounded-lg cursor-pointer flex items-center gap-1 font-medium transition active:scale-95 shadow whitespace-nowrap">
+          <span>📤</span>
+          <span>Upload<br>CSV</span>
           <input type="file" id="excelInput" accept="*/*, text/*, application/*, .csv" class="hidden">
         </label>
-        <button id="logoutBtn" onclick="lockApp()" title="Lock App" class="bg-slate-800 hover:bg-slate-700 text-xs px-2.5 py-1.5 rounded-lg text-slate-300">
+
+        <button id="logoutBtn" onclick="lockApp()" title="Lock App" class="bg-slate-800 hover:bg-slate-700 text-xs px-2 py-2 rounded-lg text-slate-300 shrink-0">
           🔒
         </button>
       </div>
     </header>
 
-    <main class="max-w-md mx-auto p-4 space-y-4">
-      <div id="statusContainer" class="bg-amber-50 border border-amber-200 text-amber-800 text-xs px-3 py-2.5 rounded-xl space-y-2">
+    <main class="max-w-md mx-auto p-3.5 space-y-3.5">
+      <!-- Database Status & Progress -->
+      <div id="statusContainer" class="bg-slate-200/70 border border-slate-300 text-slate-700 text-xs px-3 py-2 rounded-xl space-y-1.5">
         <div id="statusText" class="font-medium flex items-center justify-between">
-          <span>⚠️ Checking offline database...</span>
+          <span>⏳ Loading offline records...</span>
         </div>
         <div id="progressBox" class="hidden space-y-1">
-          <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
-            <div id="progressBar" class="bg-blue-600 h-2.5 rounded-full transition-all duration-100" style="width: 0%"></div>
+          <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+            <div id="progressBar" class="bg-blue-600 h-2 rounded-full transition-all duration-150" style="width: 0%"></div>
           </div>
           <div class="flex justify-between text-[11px] text-slate-600 font-semibold">
             <span id="progressPercent">0%</span>
@@ -141,38 +139,73 @@
         </div>
       </div>
 
+      <!-- Scanned Export Bar (Single Line) -->
+      <div id="exportBar" class="bg-white border border-slate-200 rounded-xl px-3 py-2 flex items-center justify-between gap-2 shadow-sm">
+        <div class="flex items-center gap-1.5 text-xs whitespace-nowrap">
+          <span class="text-slate-500 font-medium">Scanned:</span>
+          <span id="scannedCountBadge" class="font-bold text-blue-900 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md">0 Meters</span>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="clearLogBtn" onclick="clearScannedLog()" title="Clear List" class="hidden text-[11px] px-2 py-1.5 rounded-lg text-red-600 hover:bg-red-50 font-semibold transition whitespace-nowrap">
+            Clear
+          </button>
+          <button id="downloadCsvBtn" onclick="downloadScannedCSV()" class="bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 disabled:pointer-events-none text-white text-[11px] sm:text-xs font-semibold px-2.5 py-1.5 rounded-lg flex items-center gap-1 shadow-sm transition active:scale-95 whitespace-nowrap" disabled>
+            📥 <span>Download CSV</span>
+          </button>
+        </div>
+      </div>
+
       <!-- Scanner Controls -->
-      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 space-y-3">
-        
-        <!-- Compact Scanner Wrapper -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-3.5 space-y-3">
         <div id="scannerWrapper" class="hidden">
-          <div id="reader"></div>
+          <video id="nativeVideo" class="hidden" playsinline muted></video>
+          <div id="reader" class="hidden"></div>
           
-          <div id="targetBox" class="scanner-target hidden">
+          <div id="targetBox" class="scanner-target">
             <span class="corner top-l"></span>
             <span class="corner top-r"></span>
             <span class="corner bot-l"></span>
             <span class="corner bot-r"></span>
             <div class="laser-line"></div>
           </div>
+
+          <div class="absolute bottom-2 inset-x-0 text-center z-30 pointer-events-none">
+            <span id="scanPulseBadge" class="bg-black/75 text-emerald-300 text-[10px] font-semibold px-2.5 py-0.5 rounded-full">
+              ⚡ Continuous Scan Active
+            </span>
+          </div>
+        </div>
+
+        <!-- Scan Mode Selector -->
+        <div class="grid grid-cols-2 bg-slate-100 p-1 rounded-xl border border-slate-200 text-xs font-semibold">
+          <button type="button" id="modeSingleBtn" onclick="setScanMode('single')" class="py-1.5 rounded-lg transition text-slate-600">
+            🎯 Single Scan
+          </button>
+          <button type="button" id="modeContinuousBtn" onclick="setScanMode('continuous')" class="py-1.5 rounded-lg transition bg-white text-blue-900 shadow-sm">
+            ⚡ Continuous Scan
+          </button>
         </div>
         
         <button id="scanBtn" class="w-full py-3.5 bg-blue-800 hover:bg-blue-900 text-white font-semibold rounded-xl flex items-center justify-center gap-2 shadow transition active:scale-95">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
           </svg>
           <span id="scanBtnText">Open High-Speed Scanner</span>
         </button>
 
-        <div class="flex gap-2 pt-1">
-          <input type="text" id="manualInput" placeholder="Enter Meter Number or Barcode" class="flex-1 border border-slate-300 rounded-xl px-3 py-2.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 bg-slate-50 uppercase font-mono">
-          <button id="searchBtn" class="bg-slate-800 text-white px-4 py-2.5 rounded-xl font-medium text-sm active:scale-95 transition">Search</button>
+        <div class="flex gap-2 pt-0.5">
+          <input type="text" id="manualInput" placeholder="Meter No or Barcode" class="flex-1 min-w-0 border border-slate-300 rounded-xl px-3 py-2.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 bg-slate-50 uppercase font-mono">
+          <button id="searchBtn" class="bg-slate-800 text-white px-4 py-2.5 rounded-xl font-medium text-xs sm:text-sm active:scale-95 transition shrink-0">Search</button>
         </div>
       </div>
 
       <!-- Result Card -->
-      <div id="resultCard" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
-        <div class="space-y-3 text-sm">
+      <div id="resultCard" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-4 space-y-3.5 transition-all">
+        <div id="duplicateAlert" class="hidden bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold px-3 py-1.5 rounded-lg text-center">
+          ⚠️ This meter is already added to the scanned list!
+        </div>
+
+        <div class="space-y-2.5 text-sm">
           <div>
             <span class="text-xs text-slate-500 block">Consumer Name</span>
             <span id="resName" class="font-bold text-slate-900 text-base leading-snug"></span>
@@ -197,8 +230,8 @@
               <span id="resBarcode" class="font-semibold text-slate-800 font-mono"></span>
             </div>
           </div>
-          
-          <div class="grid grid-cols-2 gap-3 border-t border-slate-100 pt-3">
+
+          <div class="grid grid-cols-2 gap-3 border-t border-slate-100 pt-2.5">
             <div>
               <span class="text-xs text-slate-500 block">Division</span>
               <span id="resDivision" class="font-bold text-blue-800"></span>
@@ -208,7 +241,6 @@
               <span id="resTechnician" class="font-bold text-blue-800"></span>
             </div>
           </div>
-
         </div>
 
         <div class="space-y-2 pt-3 border-t border-slate-100">
@@ -242,9 +274,105 @@
   </div>
 
   <script>
+    // APNA GOOGLE APPS SCRIPT WEB APP URL YAHA PASTE KAREIN
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyonGERRQPSYqL9IfnAz8qoBuhdDWSMXGOlgeT3dDD6bOL0j1LUG6KbEGrcud53Z5Co/exec";
+
     const REQUIRED_KEY = "Pvvnl@123";
+    let db = null;
+    let audioCtx = null;
+    let scanMode = localStorage.getItem("qcScanMode") || "single";
+
+    // Sirf yehi 18 zaroori columns MI Report se extract honge
+    const REQUIRED_INDICES = [
+      4,   // 0: Division
+      19,  // 1: Consumer ID
+      20,  // 2: Consumer Name
+      62,  // 3: Barcode
+      64,  // 4: Old Meter
+      75,  // 5: New Meter
+      133, // 6: Technician
+      134, // 7: QC Status
+      143, // 8: Contractor Reject Remark
+      144, // 9: Contractor Reject Date
+      145, // 10: Contractor Rejected By
+      146, // 11: IntelliSmart Reject Remark
+      147, // 12: IntelliSmart Reject Date
+      148, // 13: IntelliSmart Rejected By
+      149, // 14: Discom Reject Remark
+      150, // 15: Discom Reject Date
+      151, // 16: Discom Rejected By
+      152  // 17: No of Rejections
+    ];
+
+    const DEFAULT_TRIMMED_HEADERS = [
+      "Division", "Consumer ID", "Consumer Name", "Barcode", "Old Meter", "New Meter",
+      "Technician", "QC Status", "Contractor Reject", "Contractor Date", "Contractor By",
+      "IntelliSmart Reject", "IntelliSmart Date", "IntelliSmart By",
+      "Discom Reject", "Discom Date", "Discom By", "No Of Rejections"
+    ];
+
+    function buildRecordFromTrimmedRow(tRow) {
+      return {
+        division: tRow[0] || '',
+        consumerId: tRow[1] || '',
+        consumerName: tRow[2] || '',
+        barcode: (tRow[3] || '').toUpperCase(),
+        oldMeter: tRow[4] || '',
+        newMeter: (tRow[5] || '').toUpperCase(),
+        technician: tRow[6] || '',
+        qcStatus: tRow[7] || '',
+        contractorReject: tRow[8] || '',
+        contractorDate: formatReadableDate(tRow[9]),
+        contractorBy: tRow[10] || '',
+        intellismartReject: tRow[11] || '',
+        intellismartDate: formatReadableDate(tRow[12]),
+        intellismartBy: tRow[13] || '',
+        discomReject: tRow[14] || '',
+        discomDate: formatReadableDate(tRow[15]),
+        discomBy: tRow[16] || '',
+        noOfRejections: tRow[17] || '',
+        rawRow: tRow
+      };
+    }
+
+    function setScanMode(mode) {
+      scanMode = mode;
+      localStorage.setItem("qcScanMode", mode);
+      const singleBtn = document.getElementById('modeSingleBtn');
+      const contBtn = document.getElementById('modeContinuousBtn');
+      const pulseBadge = document.getElementById('scanPulseBadge');
+
+      if (mode === 'single') {
+        singleBtn.className = "py-1.5 rounded-lg transition bg-white text-blue-900 shadow-sm";
+        contBtn.className = "py-1.5 rounded-lg transition text-slate-600";
+        if (pulseBadge) pulseBadge.innerText = "🎯 Single Scan (Auto-Close)";
+      } else {
+        contBtn.className = "py-1.5 rounded-lg transition bg-white text-blue-900 shadow-sm";
+        singleBtn.className = "py-1.5 rounded-lg transition text-slate-600";
+        if (pulseBadge) pulseBadge.innerText = "⚡ Continuous Scan Active";
+      }
+    }
+
+    function playScanBeep() {
+      try {
+        if (navigator.vibrate) navigator.vibrate(60);
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(1150, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.09);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.09);
+      } catch (e) {}
+    }
 
     function checkAuth() {
+      setScanMode(scanMode);
       if (sessionStorage.getItem("isAppUnlocked") === "true") {
         document.getElementById('loginScreen').style.display = 'none';
         document.getElementById('appContainer').style.display = 'block';
@@ -284,22 +412,20 @@
       if (isScanning) stopScanner();
     }
 
-    let db = null;
-    let html5QrCode = null;
-    let isScanning = false;
-
+    // --- INDEXEDDB INITIALIZATION ---
     function initDB() {
-      const statusBox = document.getElementById('statusContainer');
-      const statusText = document.getElementById('statusText');
-
       if (!window.indexedDB) {
-        statusBox.className = "bg-amber-50 border border-amber-200 text-amber-800 text-xs px-3 py-2.5 rounded-xl";
-        statusText.innerHTML = "<span>⚠️ IndexedDB not supported.</span>";
+        showNoDataBanner();
         return;
       }
 
+      const hangTimer = setTimeout(() => {
+        if (!db) showNoDataBanner();
+      }, 3000);
+
       try {
-        const req = indexedDB.open("MeterQCStore_StatusPlacementV3", 2); 
+        const req = indexedDB.open("MeterQCStore_CloudV5", 1);
+
         req.onupgradeneeded = function(e) {
           const d = e.target.result;
           if (!d.objectStoreNames.contains("meters")) {
@@ -307,13 +433,26 @@
             store.createIndex("barcode", "barcode", { unique: false });
             store.createIndex("newMeter", "newMeter", { unique: false });
           }
+          if (!d.objectStoreNames.contains("scanned_log")) {
+            d.createObjectStore("scanned_log", { keyPath: "id", autoIncrement: true });
+          }
         };
+
+        req.onerror = function() {
+          clearTimeout(hangTimer);
+          showNoDataBanner();
+        };
+
         req.onsuccess = function(e) {
+          clearTimeout(hangTimer);
           db = e.target.result;
+          db.onversionchange = function() { db.close(); };
           checkStoredCount();
+          updateScannedCountUI();
         };
       } catch (e) {
-        console.error("IndexedDB error:", e);
+        clearTimeout(hangTimer);
+        showNoDataBanner();
       }
     }
 
@@ -321,36 +460,139 @@
       if (!db) return;
       try {
         const tx = db.transaction("meters", "readonly");
-        const store = tx.objectStore("meters");
-        const countReq = store.count();
+        const countReq = tx.objectStore("meters").count();
         countReq.onsuccess = function() {
           const count = countReq.result;
-          const statusBox = document.getElementById('statusContainer');
-          const statusText = document.getElementById('statusText');
           if (count > 0) {
-            statusBox.className = "bg-green-50 border border-green-200 text-green-800 text-xs px-3 py-2.5 rounded-xl space-y-2";
-            statusText.innerHTML = `<span>✅ <b>${count.toLocaleString()}</b> Records Offline Ready</span>`;
+            const syncTime = localStorage.getItem("lastSyncTime") || "";
+            setReadyBanner(count, syncTime);
           } else {
-            statusBox.className = "bg-amber-50 border border-amber-200 text-amber-800 text-xs px-3 py-2.5 rounded-xl space-y-2";
-            statusText.innerHTML = `<span>⚠️ No Data. Click <b>Select CSV</b> to load report.</span>`;
+            showNoDataBanner();
           }
         };
-      } catch (err) {}
+        countReq.onerror = () => showNoDataBanner();
+      } catch (err) {
+        showNoDataBanner();
+      }
     }
 
+    function setReadyBanner(count, syncTime = "") {
+      const statusBox = document.getElementById('statusContainer');
+      const statusText = document.getElementById('statusText');
+      statusBox.className = "bg-green-50 border border-green-200 text-green-800 text-xs px-3 py-2 rounded-xl space-y-1";
+      const timeTag = syncTime ? `<span class="text-[10px] text-green-700 font-normal">${syncTime}</span>` : "";
+      statusText.innerHTML = `<span>✅ <b>${count.toLocaleString()}</b> Records Offline Ready</span>${timeTag}`;
+    }
+
+    function showNoDataBanner() {
+      const statusBox = document.getElementById('statusContainer');
+      const statusText = document.getElementById('statusText');
+      statusBox.className = "bg-amber-50 border border-amber-200 text-amber-800 text-xs px-3 py-2 rounded-xl space-y-1";
+      statusText.innerHTML = `<span>⚠️ No Data. Tap <b>Sync Data</b> to download from Sheet.</span>`;
+    }
+
+    // --- SYNC / DOWNLOAD FROM GOOGLE SHEET (PURANA DATA AUTO-DELETE HOGA) ---
+    async function syncFromGoogleSheet() {
+      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("PASTE_YOUR")) {
+        alert("Please paste your Google Apps Script Web App URL in APPS_SCRIPT_URL first.");
+        return;
+      }
+
+      const statusBox = document.getElementById('statusContainer');
+      const statusText = document.getElementById('statusText');
+      const progressBox = document.getElementById('progressBox');
+      const progressBar = document.getElementById('progressBar');
+      const progressPercent = document.getElementById('progressPercent');
+      const progressCount = document.getElementById('progressCount');
+      const syncBtn = document.getElementById('syncCloudBtn');
+
+      syncBtn.disabled = true;
+      syncBtn.classList.add('opacity-50');
+      statusBox.className = "bg-blue-50 border border-blue-200 text-blue-900 text-xs px-3 py-2 rounded-xl space-y-1.5";
+      statusText.innerHTML = `<span>☁️ Downloading latest MI data from Google Sheet...</span>`;
+      progressBox.classList.remove('hidden');
+      progressBar.style.width = '25%';
+      progressPercent.innerText = '25%';
+      progressCount.innerText = 'Fetching cloud records...';
+
+      try {
+        const res = await fetch(`${APPS_SCRIPT_URL}?action=fetch`);
+        const data = await res.json();
+
+        if (data.status !== "ok" || !Array.isArray(data.rows) || data.rows.length === 0) {
+          progressBox.classList.add('hidden');
+          showNoDataBanner();
+          alert("Google Sheet me abhi koi data nahi hai. Pehle MI CSV upload karein.");
+          return;
+        }
+
+        progressBar.style.width = '60%';
+        progressPercent.innerText = '60%';
+        progressCount.innerText = 'Clearing old offline cache...';
+
+        // Headers save karein
+        const headers = (data.headers && data.headers.length === 18) ? data.headers : DEFAULT_TRIMMED_HEADERS;
+        localStorage.setItem("miReportHeaders", JSON.stringify(headers));
+
+        // 1. Purana IndexedDB data delete karein
+        const clearTx = db.transaction("meters", "readwrite");
+        clearTx.objectStore("meters").clear();
+        await new Promise(resolve => { clearTx.oncomplete = resolve; });
+
+        // 2. Naya data IndexedDB me save karein
+        progressBar.style.width = '80%';
+        progressPercent.innerText = '80%';
+        progressCount.innerText = `Saving ${data.rows.length.toLocaleString()} records offline...`;
+
+        const CHUNK = 3000;
+        for (let i = 0; i < data.rows.length; i += CHUNK) {
+          const slice = data.rows.slice(i, i + CHUNK);
+          const writeTx = db.transaction("meters", "readwrite");
+          const store = writeTx.objectStore("meters");
+          for (let j = 0; j < slice.length; j++) {
+            store.add(buildRecordFromTrimmedRow(slice[j]));
+          }
+          await new Promise(resolve => { writeTx.oncomplete = resolve; });
+        }
+
+        const syncLabel = data.updatedAt ? `Sheet: ${data.updatedAt}` : `Synced just now`;
+        localStorage.setItem("lastSyncTime", syncLabel);
+
+        progressBar.style.width = '100%';
+        progressPercent.innerText = '100%';
+        setTimeout(() => progressBox.classList.add('hidden'), 400);
+        setReadyBanner(data.rows.length, syncLabel);
+
+      } catch (err) {
+        progressBox.classList.add('hidden');
+        statusBox.className = "bg-red-50 border border-red-200 text-red-800 text-xs px-3 py-2 rounded-xl";
+        statusText.innerHTML = `<span>❌ Sync failed. Check internet or Apps Script URL.</span>`;
+      } finally {
+        syncBtn.disabled = false;
+        syncBtn.classList.remove('opacity-50');
+      }
+    }
+
+    // --- CSV STREAM PROCESSOR + GOOGLE SHEET UPLOAD (SIRF 18 COLUMNS) ---
     function formatReadableDate(val) {
-      if (!val || val === '-' || val.toLowerCase() === 'null') return '';
+      if (!val || val === '-' || String(val).toLowerCase() === 'null') return '';
       const num = Number(val);
       if (!isNaN(num) && num > 30000 && num < 60000) {
         const d = new Date(Math.round((num - 25569) * 86400 * 1000));
         return d.toLocaleDateString('en-GB');
       }
-      return val.split('T')[0].split(' ')[0];
+      return String(val).split('T')[0].split(' ')[0];
     }
 
     document.getElementById('excelInput').addEventListener('change', async function(e) {
       const file = e.target.files[0];
       if (!file) return;
+
+      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("PASTE_YOUR")) {
+        alert("Please paste your Google Apps Script Web App URL in APPS_SCRIPT_URL first.");
+        e.target.value = '';
+        return;
+      }
 
       const statusBox = document.getElementById('statusContainer');
       const statusText = document.getElementById('statusText');
@@ -359,85 +601,47 @@
       const progressPercent = document.getElementById('progressPercent');
       const progressCount = document.getElementById('progressCount');
 
-      statusBox.className = "bg-blue-50 border border-blue-200 text-blue-900 text-xs px-3 py-2.5 rounded-xl space-y-2";
-      statusText.innerHTML = `<span>⏳ Preparing file stream (${(file.size / (1024 * 1024)).toFixed(1)} MB)...</span>`;
+      statusBox.className = "bg-blue-50 border border-blue-200 text-blue-900 text-xs px-3 py-2 rounded-xl space-y-1.5";
+      statusText.innerHTML = `<span>⏳ Filtering required columns from CSV...</span>`;
       progressBox.classList.remove('hidden');
-      progressBar.style.width = '5%';
-      progressPercent.innerText = '5%';
-
-      if (db) {
-        const clearTx = db.transaction("meters", "readwrite");
-        clearTx.objectStore("meters").clear();
-        await new Promise(res => { clearTx.oncomplete = res; });
-      }
+      progressBar.style.width = '10%';
+      progressPercent.innerText = '10%';
+      progressCount.innerText = 'Reading file...';
 
       try {
         const stream = file.stream();
         const reader = stream.getReader();
         const decoder = new TextDecoder("utf-8");
 
-        let rowCount = 0;
         let isFirstRow = true;
-        let batch = [];
-        const CHUNK_BATCH = 2000;
+        let trimmedHeaders = [...DEFAULT_TRIMMED_HEADERS];
+        const allTrimmedRows = [];
 
         let curRow = [];
         let curField = '';
         let inQuotes = false;
 
-        async function flushBatch() {
-          if (batch.length === 0 || !db) return;
-          const tx = db.transaction("meters", "readwrite");
-          const store = tx.objectStore("meters");
-          for (let i = 0; i < batch.length; i++) {
-            store.add(batch[i]);
-          }
-          await new Promise(res => { tx.oncomplete = res; });
-          batch = [];
-        }
-
         const clean = (val) => (val || '').replace(/^["']|["']$/g, '').replace(/\r/g, '').trim();
 
-        async function handleRow(r) {
+        function handleRow(r) {
           if (isFirstRow) {
             isFirstRow = false;
+            const extractedHeaders = REQUIRED_INDICES.map((colIdx, i) => clean(r[colIdx]) || DEFAULT_TRIMMED_HEADERS[i]);
+            trimmedHeaders = extractedHeaders;
+            localStorage.setItem("miReportHeaders", JSON.stringify(trimmedHeaders));
             return;
           }
           if (r.length < 50) return;
 
-          batch.push({
-            consumerId: clean(r[19]),
-            consumerName: clean(r[20]),
-            barcode: clean(r[62]).toUpperCase(),
-            oldMeter: clean(r[64]),
-            newMeter: clean(r[75]).toUpperCase(),
-            
-            // --- EXACT COLUMN NUMBERS MAPPED YAHAN HAIN ---
-            division: clean(r[4]),      // Column E (Zero-based index: 4)
-            technician: clean(r[133]),  // Column ED (Zero-based index: 133)
-            // ----------------------------------------------
-
-            qcStatus: clean(r[134]),
-            contractorReject: clean(r[143]),
-            contractorDate: formatReadableDate(clean(r[144])),
-            contractorBy: clean(r[145]),
-            intellismartReject: clean(r[146]),
-            intellismartDate: formatReadableDate(clean(r[147])),
-            intellismartBy: clean(r[148]),
-            discomReject: clean(r[149]),
-            discomDate: formatReadableDate(clean(r[150])),
-            discomBy: clean(r[151]),
-            noOfRejections: clean(r[152])
+          // Sirf 18 zaroori columns rakhein, baaki sab discard
+          const tRow = REQUIRED_INDICES.map((colIdx, idx) => {
+            let val = clean(r[colIdx]);
+            if (idx === 3 || idx === 5) val = val.toUpperCase(); // Barcode & New Meter uppercase
+            if (idx === 9 || idx === 12 || idx === 15) val = formatReadableDate(val); // Rejection dates
+            return val;
           });
 
-          rowCount++;
-          if (batch.length >= CHUNK_BATCH) {
-            await flushBatch();
-            progressCount.innerText = `${rowCount.toLocaleString()} records...`;
-            progressBar.style.width = '60%';
-            progressPercent.innerText = 'Importing...';
-            await new Promise(res => setTimeout(res, 2));
-          }
+          allTrimmedRows.push(tRow);
         }
 
         while (true) {
@@ -453,12 +657,10 @@
               curRow.push(curField);
               curField = '';
             } else if ((char === '\n' || char === '\r') && !inQuotes) {
-              if (char === '\r' && text[i + 1] === '\n') {
-                i++;
-              }
+              if (char === '\r' && text[i + 1] === '\n') i++;
               curRow.push(curField);
               curField = '';
-              await handleRow(curRow);
+              handleRow(curRow);
               curRow = [];
             } else {
               curField += char;
@@ -468,20 +670,209 @@
 
         if (curField.length > 0 || curRow.length > 0) {
           curRow.push(curField);
-          await handleRow(curRow);
+          handleRow(curRow);
         }
-        await flushBatch();
 
+        if (allTrimmedRows.length === 0) {
+          throw new Error("No valid rows found in CSV.");
+        }
+
+        // 1. Local IndexedDB ko bhi turant update karein (purana delete -> naya add)
+        progressBar.style.width = '30%';
+        progressPercent.innerText = '30%';
+        progressCount.innerText = `Updating local offline DB (${allTrimmedRows.length.toLocaleString()})...`;
+
+        if (db) {
+          const clearTx = db.transaction("meters", "readwrite");
+          clearTx.objectStore("meters").clear();
+          await new Promise(res => { clearTx.oncomplete = res; });
+
+          const LOCAL_CHUNK = 3000;
+          for (let i = 0; i < allTrimmedRows.length; i += LOCAL_CHUNK) {
+            const slice = allTrimmedRows.slice(i, i + LOCAL_CHUNK);
+            const tx = db.transaction("meters", "readwrite");
+            const store = tx.objectStore("meters");
+            for (let j = 0; j < slice.length; j++) {
+              store.add(buildRecordFromTrimmedRow(slice[j]));
+            }
+            await new Promise(res => { tx.oncomplete = res; });
+          }
+        }
+
+        // 2. Google Sheet me chunks me upload karein (Batch 0 par Sheet clear hogi)
+        statusText.innerHTML = `<span>☁️ Uploading ${allTrimmedRows.length.toLocaleString()} trimmed rows to Google Sheet...</span>`;
+        const UPLOAD_BATCH = 5000;
+        const totalBatches = Math.ceil(allTrimmedRows.length / UPLOAD_BATCH);
+
+        for (let b = 0; b < totalBatches; b++) {
+          const start = b * UPLOAD_BATCH;
+          const batchRows = allTrimmedRows.slice(start, start + UPLOAD_BATCH);
+          const pct = 35 + Math.round(((b + 1) / totalBatches) * 65);
+
+          progressBar.style.width = `${pct}%`;
+          progressPercent.innerText = `${pct}%`;
+          progressCount.innerText = `Uploading batch ${b + 1} of ${totalBatches}...`;
+
+          const resp = await fetch(APPS_SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              isFirstBatch: b === 0,
+              isLastBatch: b === totalBatches - 1,
+              headers: b === 0 ? trimmedHeaders : [],
+              rows: batchRows
+            })
+          });
+
+          const result = await resp.json();
+          if (result.status !== "ok") {
+            throw new Error(result.message || "Google Sheet upload failed");
+          }
+        }
+
+        const nowLabel = "Uploaded just now";
+        localStorage.setItem("lastSyncTime", nowLabel);
         progressBox.classList.add('hidden');
-        statusBox.className = "bg-green-50 border border-green-200 text-green-800 text-xs px-3 py-2.5 rounded-xl space-y-2";
-        statusText.innerHTML = `<span>✅ <b>${rowCount.toLocaleString()}</b> Records Offline Ready</span>`;
+        setReadyBanner(allTrimmedRows.length, nowLabel);
 
       } catch (err) {
-        statusBox.className = "bg-red-50 border border-red-200 text-red-800 text-xs px-3 py-2.5 rounded-xl space-y-2";
-        statusText.innerHTML = `<span>❌ Error reading CSV file.</span>`;
+        statusBox.className = "bg-red-50 border border-red-200 text-red-800 text-xs px-3 py-2 rounded-xl";
+        statusText.innerHTML = `<span>❌ Upload Error: ${err.message}</span>`;
         progressBox.classList.add('hidden');
+      } finally {
+        e.target.value = '';
       }
     });
+
+    // --- SCANNED LOG MANAGEMENT (18 TRIMMED MI COLUMNS) ---
+    function updateScannedCountUI() {
+      if (!db || !db.objectStoreNames.contains("scanned_log")) return;
+      try {
+        const tx = db.transaction("scanned_log", "readonly");
+        const countReq = tx.objectStore("scanned_log").count();
+        countReq.onsuccess = function() {
+          const count = countReq.result;
+          const badge = document.getElementById('scannedCountBadge');
+          const dlBtn = document.getElementById('downloadCsvBtn');
+          const clrBtn = document.getElementById('clearLogBtn');
+
+          badge.innerText = `${count} ${count === 1 ? 'Meter' : 'Meters'}`;
+          if (count > 0) {
+            dlBtn.disabled = false;
+            clrBtn.classList.remove('hidden');
+          } else {
+            dlBtn.disabled = true;
+            clrBtn.classList.add('hidden');
+          }
+        };
+      } catch (e) {}
+    }
+
+    function addToScannedLog(record) {
+      if (!db || !db.objectStoreNames.contains("scanned_log")) return;
+      const dupAlert = document.getElementById('duplicateAlert');
+
+      const tx = db.transaction("scanned_log", "readwrite");
+      const store = tx.objectStore("scanned_log");
+      const getAllReq = store.getAll();
+
+      getAllReq.onsuccess = function() {
+        const items = getAllReq.result || [];
+        const exists = items.some(item =>
+          (record.barcode && item.barcode === record.barcode) ||
+          (record.newMeter && item.newMeter === record.newMeter)
+        );
+
+        if (exists) {
+          dupAlert.classList.remove('hidden');
+          return;
+        }
+
+        dupAlert.classList.add('hidden');
+        const now = new Date();
+        const timestamp = now.toLocaleDateString('en-GB') + ' ' + now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+        store.add({
+          scanTime: timestamp,
+          barcode: record.barcode || '',
+          newMeter: record.newMeter || '',
+          rawRow: record.rawRow || [
+            record.division, record.consumerId, record.consumerName, record.barcode,
+            record.oldMeter, record.newMeter, record.technician, record.qcStatus,
+            record.contractorReject, record.contractorDate, record.contractorBy,
+            record.intellismartReject, record.intellismartDate, record.intellismartBy,
+            record.discomReject, record.discomDate, record.discomBy, record.noOfRejections
+          ]
+        });
+
+        tx.oncomplete = function() {
+          updateScannedCountUI();
+        };
+      };
+    }
+
+    function clearScannedLog() {
+      if (!db) return;
+      if (confirm("Are you sure you want to clear the scanned meters list?")) {
+        const tx = db.transaction("scanned_log", "readwrite");
+        tx.objectStore("scanned_log").clear();
+        tx.oncomplete = function() {
+          updateScannedCountUI();
+          document.getElementById('duplicateAlert').classList.add('hidden');
+        };
+      }
+    }
+
+    async function downloadScannedCSV() {
+      if (!db) return;
+
+      const tx = db.transaction("scanned_log", "readonly");
+      const items = await new Promise(res => {
+        const r = tx.objectStore("scanned_log").getAll();
+        r.onsuccess = () => res(r.result || []);
+      });
+
+      if (items.length === 0) return;
+
+      let savedHeaders = [...DEFAULT_TRIMMED_HEADERS];
+      try {
+        const hStr = localStorage.getItem("miReportHeaders");
+        if (hStr) {
+          const parsed = JSON.parse(hStr);
+          if (Array.isArray(parsed) && parsed.length === 18) savedHeaders = parsed;
+        }
+      } catch (e) {}
+
+      const escapeCSV = (val) => {
+        const str = String(val !== undefined && val !== null ? val : '').replace(/"/g, '""');
+        return `"${str}"`;
+      };
+
+      const fullHeaders = ["Sr No", "Scan Time", ...savedHeaders.map(h => escapeCSV(h))];
+      const csvRows = [fullHeaders.join(",")];
+
+      items.forEach((item, index) => {
+        const cols = Array.isArray(item.rawRow) ? item.rawRow : [];
+        csvRows.push([
+          index + 1,
+          escapeCSV(item.scanTime),
+          ...cols.map(cell => escapeCSV(cell))
+        ].join(","));
+      });
+
+      const csvContent = "\uFEFF" + csvRows.join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+
+      const dateStr = new Date().toISOString().slice(0, 10);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Scanned_MI_Report_${dateStr}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
 
     function cleanScanText(text) {
       if (!text) return '';
@@ -513,9 +904,7 @@
             };
           }
         };
-      } catch (e) {
-        console.error(e);
-      }
+      } catch (e) {}
     }
 
     function displayResult(found) {
@@ -526,12 +915,13 @@
         notFound.classList.add('hidden');
         resCard.classList.remove('hidden');
 
+        addToScannedLog(found);
+
         document.getElementById('resName').innerText = found.consumerName || '-';
         document.getElementById('resConsumerId').innerText = found.consumerId || '-';
         document.getElementById('resOldMeter').innerText = found.oldMeter || '-';
         document.getElementById('resNewMeter').innerText = found.newMeter || '-';
         document.getElementById('resBarcode').innerText = found.barcode || '-';
-        
         document.getElementById('resDivision').innerText = found.division || '-';
         document.getElementById('resTechnician').innerText = found.technician || '-';
 
@@ -556,7 +946,7 @@
         const remRow = document.getElementById('resRemarkRow');
         const remText = document.getElementById('resRemarkText');
 
-        const isVal = (v) => v && v !== '-' && v.toLowerCase() !== 'null' && v.toLowerCase() !== 'undefined';
+        const isVal = (v) => v && v !== '-' && String(v).toLowerCase() !== 'null' && String(v).toLowerCase() !== 'undefined';
 
         let rDate = '';
         let rBy = '';
@@ -605,102 +995,153 @@
       if (e.key === 'Enter') searchRecord(e.target.value);
     });
 
-    // --- COMPACT SCANNER CONTROLLER ---
+    // --- DUAL-MODE SCANNER ENGINE ---
+    let isScanning = false;
+    let mediaStream = null;
+    let scanLoopId = null;
+    let html5QrCode = null;
+    let lastScannedCode = "";
+    let lastScannedTime = 0;
+
     document.getElementById('scanBtn').addEventListener('click', async () => {
+      if (isScanning) {
+        stopScanner();
+        return;
+      }
+
       const wrapper = document.getElementById('scannerWrapper');
-      const target = document.getElementById('targetBox');
+      const nativeVid = document.getElementById('nativeVideo');
       const readerDiv = document.getElementById('reader');
       const btnText = document.getElementById('scanBtnText');
+      const pulseBadge = document.getElementById('scanPulseBadge');
 
-      if (!isScanning) {
-        wrapper.classList.remove('hidden');
-        target.classList.remove('hidden');
-        readerDiv.innerHTML = "";
+      wrapper.classList.remove('hidden');
+      btnText.innerText = "Stop Scanner";
+      pulseBadge.innerText = scanMode === 'single' ? "🎯 Single Scan (Auto-Close)" : "⚡ Continuous Scan Active";
+      isScanning = true;
+      lastScannedCode = "";
 
-        html5QrCode = new Html5Qrcode("reader");
+      const handleDecoded = (rawText) => {
+        if (!isScanning) return;
+        const cleanVal = cleanScanText(rawText).toUpperCase();
+        const now = Date.now();
 
-        const config = {
-          fps: 25,
-          experimentalFeatures: {
-            useBarCodeDetectorIfSupported: true
-          }
-        };
-
-        const onScanSuccess = (decodedText) => {
-          const cleanVal = cleanScanText(decodedText);
+        if (scanMode === 'single') {
+          playScanBeep();
           document.getElementById('manualInput').value = cleanVal;
-          searchRecord(cleanVal);
           stopScanner();
-        };
-
-        try {
-          const cameras = await Html5Qrcode.getCameras();
-          let targetCameraId = null;
-
-          if (cameras && cameras.length > 0) {
-            const backCam = cameras.find(c => 
-              c.label.toLowerCase().includes('back') || 
-              c.label.toLowerCase().includes('rear') || 
-              c.label.toLowerCase().includes('environment')
-            );
-            targetCameraId = backCam ? backCam.id : cameras[0].id;
-            await html5QrCode.start(targetCameraId, config, onScanSuccess, () => {});
-          } else {
-            await html5QrCode.start({ facingMode: "environment" }, config, onScanSuccess, () => {});
-          }
-
-          isScanning = true;
-          btnText.innerText = "Stop Scanner";
-
-          const vid = readerDiv.querySelector('video');
-          if (vid) {
-            vid.setAttribute('playsinline', 'true');
-            vid.play().catch(() => {});
-          }
-
-        } catch (err) {
-          try {
-            await html5QrCode.start({ facingMode: "environment" }, config, onScanSuccess, () => {});
-            isScanning = true;
-            btnText.innerText = "Stop Scanner";
-          } catch (fallbackErr) {
-            alert("Camera on nahi ho saka. Browser settings me permission check karein.");
-            stopScanner();
-          }
+          searchRecord(cleanVal);
+          return;
         }
 
-      } else {
+        if (cleanVal === lastScannedCode && (now - lastScannedTime) < 1800) {
+          return;
+        }
+
+        lastScannedCode = cleanVal;
+        lastScannedTime = now;
+
+        playScanBeep();
+        document.getElementById('manualInput').value = cleanVal;
+        searchRecord(cleanVal);
+
+        pulseBadge.innerText = `✅ Scanned: ${cleanVal}`;
+        setTimeout(() => {
+          if (isScanning && scanMode === 'continuous') {
+            pulseBadge.innerText = "⚡ Continuous Scan Active";
+          }
+        }, 1200);
+      };
+
+      if ('BarcodeDetector' in window && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        try {
+          nativeVid.classList.remove('hidden');
+          readerDiv.classList.add('hidden');
+
+          mediaStream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: "environment" },
+            audio: false
+          });
+
+          if (!isScanning) {
+            mediaStream.getTracks().forEach(t => t.stop());
+            return;
+          }
+
+          nativeVid.srcObject = mediaStream;
+          await nativeVid.play();
+
+          const detector = new BarcodeDetector({
+            formats: ['qr_code', 'code_128', 'code_39', 'ean_13', 'data_matrix']
+          });
+
+          const detectFrame = async () => {
+            if (!isScanning) return;
+            if (nativeVid.readyState >= 2) {
+              try {
+                const codes = await detector.detect(nativeVid);
+                if (codes && codes.length > 0) {
+                  handleDecoded(codes[0].rawValue);
+                  if (!isScanning) return;
+                }
+              } catch (e) {}
+            }
+            scanLoopId = requestAnimationFrame(detectFrame);
+          };
+
+          scanLoopId = requestAnimationFrame(detectFrame);
+          return;
+        } catch (err) {
+          nativeVid.classList.add('hidden');
+        }
+      }
+
+      try {
+        readerDiv.classList.remove('hidden');
+        readerDiv.innerHTML = "";
+        html5QrCode = new Html5Qrcode("reader");
+
+        await html5QrCode.start(
+          { facingMode: "environment" },
+          { fps: 20, experimentalFeatures: { useBarCodeDetectorIfSupported: true } },
+          (decodedText) => handleDecoded(decodedText),
+          () => {}
+        );
+      } catch (fallbackErr) {
+        alert("Unable to start camera. Please allow camera permission in your browser settings.");
         stopScanner();
       }
     });
 
     function stopScanner() {
+      isScanning = false;
       const wrapper = document.getElementById('scannerWrapper');
-      const target = document.getElementById('targetBox');
+      const nativeVid = document.getElementById('nativeVideo');
       const readerDiv = document.getElementById('reader');
       const btnText = document.getElementById('scanBtnText');
 
-      if (html5QrCode && isScanning) {
-        html5QrCode.stop().then(() => {
-          wrapper.classList.add('hidden');
-          target.classList.add('hidden');
-          readerDiv.innerHTML = "";
-          isScanning = false;
-          btnText.innerText = "Open High-Speed Scanner";
-        }).catch(() => {
-          wrapper.classList.add('hidden');
-          target.classList.add('hidden');
-          readerDiv.innerHTML = "";
-          isScanning = false;
-          btnText.innerText = "Open High-Speed Scanner";
-        });
-      } else {
-        wrapper.classList.add('hidden');
-        target.classList.add('hidden');
-        readerDiv.innerHTML = "";
-        isScanning = false;
-        btnText.innerText = "Open High-Speed Scanner";
+      if (scanLoopId) {
+        cancelAnimationFrame(scanLoopId);
+        scanLoopId = null;
       }
+
+      if (mediaStream) {
+        mediaStream.getTracks().forEach(track => track.stop());
+        mediaStream = null;
+      }
+      nativeVid.srcObject = null;
+      nativeVid.classList.add('hidden');
+
+      if (html5QrCode) {
+        html5QrCode.stop().catch(() => {}).finally(() => {
+          readerDiv.innerHTML = "";
+          readerDiv.classList.add('hidden');
+          html5QrCode = null;
+        });
+      }
+
+      wrapper.classList.add('hidden');
+      btnText.innerText = "Open High-Speed Scanner";
     }
 
     window.addEventListener('DOMContentLoaded', checkAuth);
