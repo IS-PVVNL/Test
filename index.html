@@ -97,32 +97,32 @@
 
   <!-- 2. MAIN APPLICATION -->
   <div id="appContainer" style="display: none;">
-    <!-- Compact Single-Row Mobile Header -->
+    <!-- Compact Single-Row Mobile Header (No Text Truncation in Admin Mode) -->
     <header class="bg-blue-900 text-white px-2.5 py-2 shadow sticky top-0 z-40">
       <div class="max-w-md mx-auto flex items-center justify-between gap-1.5">
-        <div class="flex items-center gap-1.5 min-w-0">
-          <img src="https://www.intellismartinfra.in/_nuxt/img/new_logo_intellismart.78cdbbb.jpg" alt="Logo" class="h-6 w-auto object-contain rounded bg-white/10 p-0.5 shrink-0">
-          <div class="min-w-0">
-            <h1 class="text-xs sm:text-sm font-bold leading-none truncate">Smart Meter QC</h1>
-            <span id="roleBadge" class="text-[9px] text-blue-200 font-medium block mt-0.5">User Mode</span>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <img src="https://www.intellismartinfra.in/_nuxt/img/new_logo_intellismart.78cdbbb.jpg" alt="Logo" class="h-5 sm:h-6 w-auto object-contain rounded bg-white/10 p-0.5 shrink-0">
+          <div>
+            <h1 class="text-[11px] sm:text-sm font-bold leading-tight whitespace-nowrap">Smart Meter QC</h1>
+            <span id="roleBadge" class="text-[9px] text-blue-200 font-medium block leading-none mt-0.5">User Mode</span>
           </div>
         </div>
 
         <div class="flex items-center gap-1 shrink-0">
-          <!-- Sync from Google Sheet (Sabhi Users ke liye) -->
-          <button id="syncCloudBtn" onclick="syncFromGoogleSheet()" class="bg-emerald-600 hover:bg-emerald-500 text-[11px] px-2 py-1.5 rounded-lg cursor-pointer flex items-center gap-1 font-semibold transition active:scale-95 shadow whitespace-nowrap">
+          <!-- Sync from Google Sheet -->
+          <button id="syncCloudBtn" onclick="syncFromGoogleSheet()" class="bg-emerald-600 hover:bg-emerald-500 text-[10px] sm:text-[11px] px-2 py-1.5 rounded-lg cursor-pointer flex items-center gap-1 font-semibold transition active:scale-95 shadow whitespace-nowrap">
             <span>☁️</span>
             <span>Sync</span>
           </button>
 
-          <!-- Upload CSV to Google Sheet (Sirf Admin ke liye) -->
-          <label id="adminUploadWrapper" class="hidden bg-amber-600 hover:bg-amber-500 text-[11px] px-2 py-1.5 rounded-lg cursor-pointer flex items-center gap-1 font-semibold transition active:scale-95 shadow whitespace-nowrap">
+          <!-- Upload CSV (Admin Only) -->
+          <label id="adminUploadWrapper" class="hidden bg-amber-600 hover:bg-amber-500 text-[10px] sm:text-[11px] px-2 py-1.5 rounded-lg cursor-pointer flex items-center gap-1 font-semibold transition active:scale-95 shadow whitespace-nowrap">
             <span>📤</span>
             <span>Upload</span>
             <input type="file" id="excelInput" accept="*/*, text/*, application/*, .csv" class="hidden">
           </label>
 
-          <button id="logoutBtn" onclick="lockApp()" title="Lock App" class="bg-slate-800 hover:bg-slate-700 text-xs px-2 py-1.5 rounded-lg text-slate-300 shrink-0">
+          <button id="logoutBtn" onclick="lockApp()" title="Lock App" class="bg-slate-800 hover:bg-slate-700 text-[11px] px-2 py-1.5 rounded-lg text-slate-300 shrink-0">
             🔒
           </button>
         </div>
@@ -282,7 +282,7 @@
 
   <script>
     // 1. APNA GOOGLE APPS SCRIPT WEB APP URL YAHA PASTE KAREIN
-    const APPS_SCRIPT_URL = "PASTE_YOUR_WEB_APP_URL_HERE";
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyonGERRQPSYqL9IfnAz8qoBuhdDWSMXGOlgeT3dDD6bOL0j1LUG6KbEGrcud53Z5Co/exec";
 
     // 2. PASSWORDS (ADMIN KO UPLOAD + SYNC DIKHEGA, USER KO SIRF SYNC DIKHEGA)
     const USER_KEY = "Pvvnl@123";
@@ -389,12 +389,12 @@
         uploadWrapper.classList.remove('hidden');
         uploadWrapper.classList.add('flex');
         roleBadge.innerText = "Admin Mode";
-        roleBadge.className = "text-[9px] text-amber-300 font-semibold block mt-0.5";
+        roleBadge.className = "text-[9px] text-amber-300 font-semibold block leading-none mt-0.5";
       } else {
         uploadWrapper.classList.add('hidden');
         uploadWrapper.classList.remove('flex');
         roleBadge.innerText = "User Mode";
-        roleBadge.className = "text-[9px] text-blue-200 font-medium block mt-0.5";
+        roleBadge.className = "text-[9px] text-blue-200 font-medium block leading-none mt-0.5";
       }
     }
 
@@ -589,7 +589,7 @@
           await new Promise(resolve => { writeTx.oncomplete = resolve; });
         }
 
-        const syncLabel = data.updatedAt ? `${data.updatedAt}` : `Synced now`;
+        const syncLabel = data.updatedAt ? `Sheet: ${data.updatedAt}` : `Synced now`;
         localStorage.setItem("lastSyncTime", syncLabel);
 
         progressBar.style.width = '100%';
