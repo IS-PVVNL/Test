@@ -10,7 +10,6 @@
     * { -webkit-tap-highlight-color: transparent; }
     body { overscroll-behavior-y: none; }
 
-    /* Compact Mobile Scanner Window */
     #scannerWrapper {
       width: 100%;
       max-width: 320px;
@@ -32,7 +31,6 @@
     #reader__scan_region svg, #reader__scan_region canvas { display: none !important; }
     #reader__dashboard_section_csr { display: none !important; }
 
-    /* Lightweight Target Frame */
     .scanner-target {
       position: absolute;
       top: 50%;
@@ -43,12 +41,7 @@
       pointer-events: none;
       z-index: 20;
     }
-    .corner {
-      position: absolute;
-      width: 18px;
-      height: 18px;
-      border-color: #38bdf8;
-    }
+    .corner { position: absolute; width: 18px; height: 18px; border-color: #38bdf8; }
     .top-l { top: 0; left: 0; border-top: 3px solid #38bdf8; border-left: 3px solid #38bdf8; border-top-left-radius: 6px; }
     .top-r { top: 0; right: 0; border-top: 3px solid #38bdf8; border-right: 3px solid #38bdf8; border-top-right-radius: 6px; }
     .bot-l { bottom: 0; left: 0; border-bottom: 3px solid #38bdf8; border-left: 3px solid #38bdf8; border-bottom-left-radius: 6px; }
@@ -73,64 +66,58 @@
 </head>
 <body class="bg-slate-100 text-slate-800 font-sans min-h-screen pb-10">
 
-  <!-- 1. AUTHENTICATION LOCK SCREEN -->
-  <div id="loginScreen" style="display: flex;" class="fixed inset-0 bg-slate-900/95 z-50 items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 text-center space-y-4">
-      <div class="flex items-center justify-center mx-auto pb-1">
-        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFwAAABcCAMAAADUMSJqAAAAw1BMVEX///+Hv0CJwj+Nxz2LxT6OyT0AAFQAAFcAAE0AAFkAAFwAAFFNbVYAAE8AAEv6+voAAEh6rUcVIl+Ct0N/tEXl5eeGiJlGY1iTlKJxoEpIZ1cACl5olE49V1qFvEIcKl9jjE84UVt2p0i8vcYAAEEpPF1CXlmKi5YAADzHyM7Y2N0uM1s/Q2cAC1Z6e40hMF8LF19SdVQCF1JLUG6goq8ADklXWnZgY3sbIVducIasrLVdg1IwRFwaJVQjKVAzSVxYfFN2o/PbAAADnUlEQVRoge2Y2XaiUBREcweQSUEMRkSciKYFFQSNYmLi/39Vg2kNKrPw0ot6zIJah526UMenp0qVKlVKIf6tRPP2n1lp3jolGnxJ3vx88LJYlmTeITliIpQDRn81MWxaZilg5ooMAV4t2iV4d+ocAQAgzBLA6LaIPW8Am8y8cDAO40HxhVe1osGsye5pcH92Q9AL9ZbsQR+czcfKvFBzD8p5cAAQR3YK9N6zUwQCKhKMtDH7QW8oFwjmnenhoDkgXsh1Qd5rViXAtaBpFwNGOoh9cGsuM++FmG9vofyAYYsAo1GjWyi++oOd9LC3tBNbId4AFwHGpYf3UE5HaUrtH/T2oIR7+2A2j4Hhd+IzjDDHvcX2IXNX+Yga3AMzqmsPeGvUZ1hSLrKE/GD4AxOalF8wjJvbfEnHQPFFqPW8idEWn/HeALSsXb4PKm/SkUm5gBnS+cC0a0eU4O29wUZUnsTojc+kuX3zZyUPmC+lmcIcoA8lO5i32io24hfh73rWCjZrTNLMfQJjHbKB4efMOKW5B4bOVto7aaGcwHxSWcDogpl0fIJgmkqGbYZ3lHAoEIf+GR3J9N20w3Jhxwfi3rQZeq7wpJG2aeiCEWaN5G+FXExbIfZwbKUF41jy/dOjscpQruZQFhdiT6xSglmz3bu7UevFEt79R9cMdne8R4/NVN1Ueh3c3ooAp1DOOW77L9Ia3tqnBOPQN1AwOorkIfDu4zsCbcrE9VWIqyeX9jX7cnV8IByKNfPme8O3bXoiX09PDBLBSLYVvAWi3qS26dw/sORSjDoOjuFtM04CGK91/ppDPJ7Qdjv8C69vWWX6HPjX46RtxttPfs890RwpwjK6PMwcwVoFc2nGNg3J/q3iqKVajff4XjIzSHEFLzukTDsxF2/pcxVHfY6pO8kvu73h5RL+I4m6MaVdq6s/3hh76TNTfXn5jk0bPfRj3x9EgpE2Ysu/CIOhZ5267fBt8ZxLLCtRYLaMX8Uh4aXPXmf5cklLShmdcklMyfChNHKEvPTJfvqytgXdbTDq6XU8sMPASKbVgsR4tHh181RXP5fdPvK6adg24+0nREtV6gnpi7Gfk4sjJMK2GY1SMaewKdIXrb1REz/65t2ax5uDrkjOH9kUfJf1oTZR7dttxrVN1nh0O3s6xd42hesZZw0xW/qiJS2F3VUF4zebzOmLsXdfg4nZ5kpftPQAYb3YH8R8aWX9oFypUqVKlf4z/QVEh1NKTCtPCAAAAABJRU5ErkJggg==" alt="Logo" class="h-12 w-auto max-w-[180px] object-contain mx-auto">
-      </div>
+  <!-- ADMIN LOGIN MODAL -->
+  <div id="adminLoginModal" style="display: none;" class="fixed inset-0 bg-slate-900/80 backdrop-blur-xs z-50 items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 text-center space-y-4 relative">
+      <button type="button" onclick="closeAdminModal()" class="absolute top-3 right-3 text-slate-400 hover:text-slate-700 text-lg font-bold px-2">✕</button>
       <div>
-        <h2 class="text-lg font-bold text-slate-900">Protected Application</h2>
-        <p class="text-xs text-slate-500 mt-1">Enter User or Admin Password to continue</p>
+        <h2 class="text-base font-bold text-slate-900">Admin Access</h2>
+        <p class="text-xs text-slate-500 mt-0.5">Enter Admin Password to upload MI Report (.csv or .html)</p>
       </div>
-
       <div class="space-y-2">
-        <input type="password" id="passInput" placeholder="Enter Password" class="w-full border border-slate-300 rounded-xl px-4 py-3 text-center text-sm tracking-wider focus:outline-none focus:ring-2 focus:ring-blue-600 bg-slate-50">
-        <p id="passError" class="text-xs text-red-600 font-semibold hidden">Incorrect password. Please try again.</p>
+        <input type="password" id="passInput" placeholder="Admin Password" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-center text-sm tracking-wider focus:outline-none focus:ring-2 focus:ring-blue-600 bg-slate-50">
+        <p id="passError" class="text-xs text-red-600 font-semibold hidden">Incorrect Admin password.</p>
       </div>
-
-      <button type="button" id="loginBtn" onclick="verifyPassword()" class="w-full py-3 bg-blue-900 hover:bg-blue-800 text-white font-semibold rounded-xl text-sm transition active:scale-95 shadow cursor-pointer">
-        Unlock Scanner
-      </button>
+      <div class="flex gap-2">
+        <button type="button" onclick="closeAdminModal()" class="w-1/3 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold rounded-xl text-xs transition">Cancel</button>
+        <button type="button" onclick="verifyAdminPassword()" class="w-2/3 py-2.5 bg-blue-900 hover:bg-blue-800 text-white font-semibold rounded-xl text-xs transition active:scale-95 shadow">Unlock Upload</button>
+      </div>
     </div>
   </div>
 
-  <!-- 2. MAIN APPLICATION -->
-  <div id="appContainer" style="display: none;">
-    <!-- Compact Single-Row Mobile Header (No Text Truncation in Admin Mode) -->
+  <!-- MAIN APPLICATION -->
+  <div id="appContainer">
     <header class="bg-blue-900 text-white px-2.5 py-2 shadow sticky top-0 z-40">
       <div class="max-w-md mx-auto flex items-center justify-between gap-1.5">
         <div class="flex items-center gap-1.5 shrink-0">
           <img src="https://www.intellismartinfra.in/_nuxt/img/new_logo_intellismart.78cdbbb.jpg" alt="Logo" class="h-5 sm:h-6 w-auto object-contain rounded bg-white/10 p-0.5 shrink-0">
           <div>
             <h1 class="text-[11px] sm:text-sm font-bold leading-tight whitespace-nowrap">Smart Meter QC</h1>
-            <span id="roleBadge" class="text-[9px] text-blue-200 font-medium block leading-none mt-0.5">User Mode</span>
+            <span id="roleBadge" class="hidden text-[9px] text-amber-300 font-semibold leading-none mt-0.5">Admin Mode</span>
           </div>
         </div>
 
         <div class="flex items-center gap-1 shrink-0">
-          <!-- Sync from Google Sheet -->
-          <button id="syncCloudBtn" onclick="syncFromGoogleSheet()" class="bg-emerald-600 hover:bg-emerald-500 text-[10px] sm:text-[11px] px-2 py-1.5 rounded-lg cursor-pointer flex items-center gap-1 font-semibold transition active:scale-95 shadow whitespace-nowrap">
+          <button id="syncCloudBtn" onclick="syncFromGoogleDrive()" class="bg-emerald-600 hover:bg-emerald-500 text-[10px] sm:text-[11px] px-2 py-1.5 rounded-lg cursor-pointer flex items-center gap-1 font-semibold transition active:scale-95 shadow whitespace-nowrap">
             <span>☁️</span>
             <span>Sync</span>
           </button>
 
-          <!-- Upload CSV (Admin Only) -->
           <label id="adminUploadWrapper" class="hidden bg-amber-600 hover:bg-amber-500 text-[10px] sm:text-[11px] px-2 py-1.5 rounded-lg cursor-pointer flex items-center gap-1 font-semibold transition active:scale-95 shadow whitespace-nowrap">
             <span>📤</span>
             <span>Upload</span>
-            <input type="file" id="excelInput" accept="*/*, text/*, application/*, .csv" class="hidden">
+            <input type="file" id="excelInput" accept=".csv,.html,.htm,text/csv,text/html" class="hidden">
           </label>
 
-          <button id="logoutBtn" onclick="lockApp()" title="Lock App" class="bg-slate-800 hover:bg-slate-700 text-[11px] px-2 py-1.5 rounded-lg text-slate-300 shrink-0">
-            🔒
+          <button id="adminToggleBtn" onclick="handleAdminToggle()" title="Admin Login" class="bg-slate-800 hover:bg-slate-700 text-[10px] sm:text-[11px] px-2 py-1.5 rounded-lg text-slate-200 font-medium shrink-0 flex items-center gap-1">
+            <span>🔐</span>
+            <span id="adminBtnLabel">Admin</span>
           </button>
         </div>
       </div>
     </header>
 
     <main class="max-w-md mx-auto p-3.5 space-y-3.5">
-      <!-- Database Status & Progress -->
       <div id="statusContainer" class="bg-slate-200/70 border border-slate-300 text-slate-700 text-xs px-3 py-2 rounded-xl space-y-1.5">
         <div id="statusText" class="font-medium flex items-center justify-between gap-2">
           <span>⏳ Loading offline records...</span>
@@ -141,7 +128,7 @@
           </div>
           <div class="flex justify-between text-[11px] text-slate-600 font-semibold">
             <span id="progressPercent">0%</span>
-            <span id="progressCount">Processing records...</span>
+            <span id="progressCount">Processing...</span>
           </div>
         </div>
       </div>
@@ -153,9 +140,7 @@
           <span id="scannedCountBadge" class="font-bold text-blue-900 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md">0 Meters</span>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
-          <button id="clearLogBtn" onclick="clearScannedLog()" title="Clear List" class="hidden text-[11px] px-2 py-1.5 rounded-lg text-red-600 hover:bg-red-50 font-semibold transition whitespace-nowrap">
-            Clear
-          </button>
+          <button id="clearLogBtn" onclick="clearScannedLog()" class="hidden text-[11px] px-2 py-1.5 rounded-lg text-red-600 hover:bg-red-50 font-semibold transition whitespace-nowrap">Clear</button>
           <button id="downloadCsvBtn" onclick="downloadScannedCSV()" class="bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 disabled:pointer-events-none text-white text-[11px] sm:text-xs font-semibold px-2.5 py-1.5 rounded-lg flex items-center gap-1 shadow-sm transition active:scale-95 whitespace-nowrap" disabled>
             📥 <span>Download CSV</span>
           </button>
@@ -167,36 +152,22 @@
         <div id="scannerWrapper" class="hidden">
           <video id="nativeVideo" class="hidden" playsinline muted></video>
           <div id="reader" class="hidden"></div>
-          
           <div id="targetBox" class="scanner-target">
-            <span class="corner top-l"></span>
-            <span class="corner top-r"></span>
-            <span class="corner bot-l"></span>
-            <span class="corner bot-r"></span>
+            <span class="corner top-l"></span><span class="corner top-r"></span>
+            <span class="corner bot-l"></span><span class="corner bot-r"></span>
             <div class="laser-line"></div>
           </div>
-
           <div class="absolute bottom-2 inset-x-0 text-center z-30 pointer-events-none">
-            <span id="scanPulseBadge" class="bg-black/75 text-emerald-300 text-[10px] font-semibold px-2.5 py-0.5 rounded-full">
-              ⚡ Continuous Scan Active
-            </span>
+            <span id="scanPulseBadge" class="bg-black/75 text-emerald-300 text-[10px] font-semibold px-2.5 py-0.5 rounded-full">⚡ Continuous Scan Active</span>
           </div>
         </div>
 
-        <!-- Scan Mode Selector -->
         <div class="grid grid-cols-2 bg-slate-100 p-1 rounded-xl border border-slate-200 text-xs font-semibold">
-          <button type="button" id="modeSingleBtn" onclick="setScanMode('single')" class="py-1.5 rounded-lg transition text-slate-600">
-            🎯 Single Scan
-          </button>
-          <button type="button" id="modeContinuousBtn" onclick="setScanMode('continuous')" class="py-1.5 rounded-lg transition bg-white text-blue-900 shadow-sm">
-            ⚡ Continuous Scan
-          </button>
+          <button type="button" id="modeSingleBtn" onclick="setScanMode('single')" class="py-1.5 rounded-lg transition text-slate-600">🎯 Single Scan</button>
+          <button type="button" id="modeContinuousBtn" onclick="setScanMode('continuous')" class="py-1.5 rounded-lg transition bg-white text-blue-900 shadow-sm">⚡ Continuous Scan</button>
         </div>
         
         <button id="scanBtn" class="w-full py-3.5 bg-blue-800 hover:bg-blue-900 text-white font-semibold rounded-xl flex items-center justify-center gap-2 shadow transition active:scale-95">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
-          </svg>
           <span id="scanBtnText">Open High-Speed Scanner</span>
         </button>
 
@@ -211,42 +182,22 @@
         <div id="duplicateAlert" class="hidden bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold px-3 py-1.5 rounded-lg text-center">
           ⚠️ This meter is already added to the scanned list!
         </div>
-
         <div class="space-y-2.5 text-sm">
           <div>
             <span class="text-xs text-slate-500 block">Consumer Name</span>
             <span id="resName" class="font-bold text-slate-900 text-base leading-snug"></span>
           </div>
           <div class="grid grid-cols-2 gap-3">
-            <div>
-              <span class="text-xs text-slate-500 block">Consumer ID</span>
-              <span id="resConsumerId" class="font-semibold text-slate-800 font-mono"></span>
-            </div>
-            <div>
-              <span class="text-xs text-slate-500 block">Old Meter No</span>
-              <span id="resOldMeter" class="font-semibold text-slate-800 font-mono"></span>
-            </div>
+            <div><span class="text-xs text-slate-500 block">Consumer ID</span><span id="resConsumerId" class="font-semibold text-slate-800 font-mono"></span></div>
+            <div><span class="text-xs text-slate-500 block">Old Meter No</span><span id="resOldMeter" class="font-semibold text-slate-800 font-mono"></span></div>
           </div>
           <div class="grid grid-cols-2 gap-3">
-            <div>
-              <span class="text-xs text-slate-500 block">New Meter No</span>
-              <span id="resNewMeter" class="font-semibold text-slate-800 font-mono"></span>
-            </div>
-            <div>
-              <span class="text-xs text-slate-500 block">Barcode Sticker</span>
-              <span id="resBarcode" class="font-semibold text-slate-800 font-mono"></span>
-            </div>
+            <div><span class="text-xs text-slate-500 block">New Meter No</span><span id="resNewMeter" class="font-semibold text-slate-800 font-mono"></span></div>
+            <div><span class="text-xs text-slate-500 block">Barcode Sticker</span><span id="resBarcode" class="font-semibold text-slate-800 font-mono"></span></div>
           </div>
-
           <div class="grid grid-cols-2 gap-3 border-t border-slate-100 pt-2.5">
-            <div>
-              <span class="text-xs text-slate-500 block">Division</span>
-              <span id="resDivision" class="font-bold text-blue-800"></span>
-            </div>
-            <div>
-              <span class="text-xs text-slate-500 block">Updated By (Tech)</span>
-              <span id="resTechnician" class="font-bold text-blue-800"></span>
-            </div>
+            <div><span class="text-xs text-slate-500 block">Division</span><span id="resDivision" class="font-bold text-blue-800"></span></div>
+            <div><span class="text-xs text-slate-500 block">Updated By (Tech)</span><span id="resTechnician" class="font-bold text-blue-800"></span></div>
           </div>
         </div>
 
@@ -255,25 +206,14 @@
             <span class="text-xs uppercase font-bold text-slate-400">QC Status</span>
             <span id="resStatus" class="px-3 py-1 rounded-md text-xs font-bold uppercase tracking-wider"></span>
           </div>
-
           <div id="rejectionMetaBox" class="hidden bg-red-50 border border-red-100 rounded-xl p-2.5 space-y-1 text-xs">
-            <div class="flex justify-between items-center text-slate-700">
-              <span class="font-semibold text-slate-500">Rejection Date:</span>
-              <span id="resRejectionDate" class="font-bold text-red-700 font-mono">-</span>
-            </div>
-            <div class="flex justify-between items-center text-slate-700">
-              <span class="font-semibold text-slate-500">Rejected By:</span>
-              <span id="resRejectedBy" class="font-bold text-red-700">-</span>
-            </div>
-            <div id="resRemarkRow" class="hidden pt-1 border-t border-red-100 text-slate-800 leading-snug">
-              <span class="font-semibold text-slate-500 block">Remark:</span>
-              <span id="resRemarkText" class="font-medium text-red-900 block mt-0.5"></span>
-            </div>
+            <div class="flex justify-between items-center text-slate-700"><span class="font-semibold text-slate-500">Rejection Date:</span><span id="resRejectionDate" class="font-bold text-red-700 font-mono">-</span></div>
+            <div class="flex justify-between items-center text-slate-700"><span class="font-semibold text-slate-500">Rejected By:</span><span id="resRejectedBy" class="font-bold text-red-700">-</span></div>
+            <div id="resRemarkRow" class="hidden pt-1 border-t border-red-100 text-slate-800 leading-snug"><span class="font-semibold text-slate-500 block">Remark:</span><span id="resRemarkText" class="font-medium text-red-900 block mt-0.5"></span></div>
           </div>
         </div>
       </div>
 
-      <!-- Not Found Card -->
       <div id="notFoundCard" class="hidden bg-red-50 border border-red-200 rounded-xl p-4 text-center text-sm text-red-700 font-semibold">
         No record found! Please check the Barcode/Meter number.
       </div>
@@ -281,45 +221,42 @@
   </div>
 
   <script>
-    // 1. APNA GOOGLE APPS SCRIPT WEB APP URL YAHA PASTE KAREIN
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyonGERRQPSYqL9IfnAz8qoBuhdDWSMXGOlgeT3dDD6bOL0j1LUG6KbEGrcud53Z5Co/exec";
-
-    // 2. PASSWORDS (ADMIN KO UPLOAD + SYNC DIKHEGA, USER KO SIRF SYNC DIKHEGA)
-    const USER_KEY = "Pvvnl@123";
+    // APNA NAYA GOOGLE DRIVE APPS SCRIPT WEB APP URL YAHA PASTE KAREIN
+    const APPS_SCRIPT_URL = "PASTE_YOUR_DRIVE_WEB_APP_URL_HERE";
     const ADMIN_KEY = "Admin@1234";
 
     let db = null;
     let audioCtx = null;
     let scanMode = localStorage.getItem("qcScanMode") || "single";
 
-    // Sirf yehi 18 zaroori columns MI Report se extract honge
-    const REQUIRED_INDICES = [
-      4,   // 0: Division
-      19,  // 1: Consumer ID
-      20,  // 2: Consumer Name
-      62,  // 3: Barcode
-      64,  // 4: Old Meter
-      75,  // 5: New Meter
-      133, // 6: Technician
-      134, // 7: QC Status
-      143, // 8: Contractor Reject Remark
-      144, // 9: Contractor Reject Date
-      145, // 10: Contractor Rejected By
-      146, // 11: IntelliSmart Reject Remark
-      147, // 12: IntelliSmart Reject Date
-      148, // 13: IntelliSmart Rejected By
-      149, // 14: Discom Reject Remark
-      150, // 15: Discom Reject Date
-      151, // 16: Discom Rejected By
-      152  // 17: No of Rejections
-    ];
-
+    const REQUIRED_INDICES = [4, 19, 20, 62, 64, 75, 133, 134, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152];
     const DEFAULT_TRIMMED_HEADERS = [
       "Division", "Consumer ID", "Consumer Name", "Barcode", "Old Meter", "New Meter",
       "Technician", "QC Status", "Contractor Reject", "Contractor Date", "Contractor By",
       "IntelliSmart Reject", "IntelliSmart Date", "IntelliSmart By",
       "Discom Reject", "Discom Date", "Discom By", "No Of Rejections"
     ];
+
+    // --- GZIP COMPRESS / DECOMPRESS HELPERS ---
+    async function gzipStringToBase64(str) {
+      const stream = new Blob([str]).stream().pipeThrough(new CompressionStream("gzip"));
+      const buf = await new Response(stream).arrayBuffer();
+      const bytes = new Uint8Array(buf);
+      let binary = "";
+      const CHUNK = 0x8000;
+      for (let i = 0; i < bytes.length; i += CHUNK) {
+        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + CHUNK));
+      }
+      return btoa(binary);
+    }
+
+    async function gunzipBase64ToString(b64) {
+      const binary = atob(b64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+      return await new Response(stream).text();
+    }
 
     function buildRecordFromTrimmedRow(tRow) {
       return {
@@ -351,7 +288,6 @@
       const singleBtn = document.getElementById('modeSingleBtn');
       const contBtn = document.getElementById('modeContinuousBtn');
       const pulseBadge = document.getElementById('scanPulseBadge');
-
       if (mode === 'single') {
         singleBtn.className = "py-1.5 rounded-lg transition bg-white text-blue-900 shadow-sm";
         contBtn.className = "py-1.5 rounded-lg transition text-slate-600";
@@ -381,136 +317,101 @@
       } catch (e) {}
     }
 
-    function applyRoleUI(role) {
+    function isAdminUnlocked() {
+      return sessionStorage.getItem("isAdminMode") === "true";
+    }
+
+    function applyAdminUI() {
       const uploadWrapper = document.getElementById('adminUploadWrapper');
       const roleBadge = document.getElementById('roleBadge');
-
-      if (role === 'admin') {
+      const adminBtnLabel = document.getElementById('adminBtnLabel');
+      if (isAdminUnlocked()) {
         uploadWrapper.classList.remove('hidden');
         uploadWrapper.classList.add('flex');
-        roleBadge.innerText = "Admin Mode";
-        roleBadge.className = "text-[9px] text-amber-300 font-semibold block leading-none mt-0.5";
+        roleBadge.classList.remove('hidden');
+        roleBadge.classList.add('block');
+        adminBtnLabel.innerText = "Lock";
       } else {
         uploadWrapper.classList.add('hidden');
         uploadWrapper.classList.remove('flex');
-        roleBadge.innerText = "User Mode";
-        roleBadge.className = "text-[9px] text-blue-200 font-medium block leading-none mt-0.5";
+        roleBadge.classList.add('hidden');
+        roleBadge.classList.remove('block');
+        adminBtnLabel.innerText = "Admin";
       }
     }
 
-    function checkAuth() {
-      setScanMode(scanMode);
-      const unlocked = sessionStorage.getItem("isAppUnlocked");
-      const savedRole = sessionStorage.getItem("userRole") || "user";
-
-      if (unlocked === "true") {
-        applyRoleUI(savedRole);
-        document.getElementById('loginScreen').style.display = 'none';
-        document.getElementById('appContainer').style.display = 'block';
-        initDB();
+    function handleAdminToggle() {
+      if (isAdminUnlocked()) {
+        sessionStorage.removeItem("isAdminMode");
+        applyAdminUI();
       } else {
-        document.getElementById('loginScreen').style.display = 'flex';
-        document.getElementById('appContainer').style.display = 'none';
+        document.getElementById('passInput').value = '';
+        document.getElementById('passError').classList.add('hidden');
+        document.getElementById('adminLoginModal').style.display = 'flex';
+        setTimeout(() => document.getElementById('passInput').focus(), 100);
       }
     }
 
-    function verifyPassword() {
+    function closeAdminModal() {
+      document.getElementById('adminLoginModal').style.display = 'none';
+    }
+
+    function verifyAdminPassword() {
       const input = document.getElementById('passInput');
       const err = document.getElementById('passError');
-      const val = input.value.trim();
-
-      if (val === ADMIN_KEY || val === USER_KEY) {
-        const role = (val === ADMIN_KEY) ? "admin" : "user";
-        err.classList.add('hidden');
-        sessionStorage.setItem("isAppUnlocked", "true");
-        sessionStorage.setItem("userRole", role);
-        applyRoleUI(role);
-        document.getElementById('loginScreen').style.display = 'none';
-        document.getElementById('appContainer').style.display = 'block';
-        initDB();
+      if (input.value.trim() === ADMIN_KEY) {
+        sessionStorage.setItem("isAdminMode", "true");
+        closeAdminModal();
+        applyAdminUI();
       } else {
         err.classList.remove('hidden');
       }
     }
 
     document.getElementById('passInput').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        verifyPassword();
-      }
+      if (e.key === 'Enter') { e.preventDefault(); verifyAdminPassword(); }
+      else if (e.key === 'Escape') closeAdminModal();
     });
 
-    function lockApp() {
-      sessionStorage.removeItem("isAppUnlocked");
-      sessionStorage.removeItem("userRole");
-      document.getElementById('passInput').value = '';
-      document.getElementById('appContainer').style.display = 'none';
-      document.getElementById('loginScreen').style.display = 'flex';
-      if (isScanning) stopScanner();
+    function initApp() {
+      setScanMode(scanMode);
+      applyAdminUI();
+      initDB();
     }
 
-    // --- INDEXEDDB INITIALIZATION ---
     function initDB() {
-      if (!window.indexedDB) {
-        showNoDataBanner();
-        return;
-      }
-
-      const hangTimer = setTimeout(() => {
-        if (!db) showNoDataBanner();
-      }, 3000);
-
-      try {
-        const req = indexedDB.open("MeterQCStore_CloudV5", 1);
-
-        req.onupgradeneeded = function(e) {
-          const d = e.target.result;
-          if (!d.objectStoreNames.contains("meters")) {
-            const store = d.createObjectStore("meters", { autoIncrement: true });
-            store.createIndex("barcode", "barcode", { unique: false });
-            store.createIndex("newMeter", "newMeter", { unique: false });
-          }
-          if (!d.objectStoreNames.contains("scanned_log")) {
-            d.createObjectStore("scanned_log", { keyPath: "id", autoIncrement: true });
-          }
-        };
-
-        req.onerror = function() {
-          clearTimeout(hangTimer);
-          showNoDataBanner();
-        };
-
-        req.onsuccess = function(e) {
-          clearTimeout(hangTimer);
-          db = e.target.result;
-          db.onversionchange = function() { db.close(); };
-          checkStoredCount();
-          updateScannedCountUI();
-        };
-      } catch (e) {
-        clearTimeout(hangTimer);
-        showNoDataBanner();
-      }
+      if (!window.indexedDB) { showNoDataBanner(); return; }
+      const req = indexedDB.open("MeterQCStore_DriveFastV1", 1);
+      req.onupgradeneeded = function(e) {
+        const d = e.target.result;
+        if (!d.objectStoreNames.contains("meters")) {
+          const store = d.createObjectStore("meters", { autoIncrement: true });
+          store.createIndex("barcode", "barcode", { unique: false });
+          store.createIndex("newMeter", "newMeter", { unique: false });
+        }
+        if (!d.objectStoreNames.contains("scanned_log")) {
+          d.createObjectStore("scanned_log", { keyPath: "id", autoIncrement: true });
+        }
+      };
+      req.onsuccess = function(e) {
+        db = e.target.result;
+        checkStoredCount();
+        updateScannedCountUI();
+      };
+      req.onerror = () => showNoDataBanner();
     }
 
     function checkStoredCount() {
       if (!db) return;
-      try {
-        const tx = db.transaction("meters", "readonly");
-        const countReq = tx.objectStore("meters").count();
-        countReq.onsuccess = function() {
-          const count = countReq.result;
-          if (count > 0) {
-            const syncTime = localStorage.getItem("lastSyncTime") || "";
-            setReadyBanner(count, syncTime);
-          } else {
-            showNoDataBanner();
-          }
-        };
-        countReq.onerror = () => showNoDataBanner();
-      } catch (err) {
-        showNoDataBanner();
-      }
+      const tx = db.transaction("meters", "readonly");
+      const countReq = tx.objectStore("meters").count();
+      countReq.onsuccess = function() {
+        if (countReq.result > 0) {
+          setReadyBanner(countReq.result, localStorage.getItem("lastSyncTime") || "");
+        } else {
+          showNoDataBanner();
+        }
+      };
     }
 
     function setReadyBanner(count, syncTime = "") {
@@ -525,13 +426,13 @@
       const statusBox = document.getElementById('statusContainer');
       const statusText = document.getElementById('statusText');
       statusBox.className = "bg-amber-50 border border-amber-200 text-amber-800 text-xs px-3 py-2 rounded-xl space-y-1";
-      statusText.innerHTML = `<span>⚠️ No Data. Tap <b>☁️ Sync</b> above to load data.</span>`;
+      statusText.innerHTML = `<span>⚠️ No Data. Tap <b>☁️ Sync</b> above to download.</span>`;
     }
 
-    // --- SYNC / DOWNLOAD FROM GOOGLE SHEET ---
-    async function syncFromGoogleSheet() {
+    // --- FAST SYNC FROM GOOGLE DRIVE (.json.gz) ---
+    async function syncFromGoogleDrive() {
       if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("PASTE_YOUR")) {
-        alert("Please paste your Google Apps Script Web App URL in APPS_SCRIPT_URL first.");
+        alert("Please paste your Google Drive Web App URL first.");
         return;
       }
 
@@ -546,68 +447,82 @@
       syncBtn.disabled = true;
       syncBtn.classList.add('opacity-50');
       statusBox.className = "bg-blue-50 border border-blue-200 text-blue-900 text-xs px-3 py-2 rounded-xl space-y-1.5";
-      statusText.innerHTML = `<span>☁️ Downloading latest MI data...</span>`;
+      statusText.innerHTML = `<span>☁️ Checking latest Drive data...</span>`;
       progressBox.classList.remove('hidden');
-      progressBar.style.width = '25%';
-      progressPercent.innerText = '25%';
-      progressCount.innerText = 'Fetching cloud records...';
+      progressBar.style.width = '20%';
+      progressPercent.innerText = '20%';
+      progressCount.innerText = 'Checking version...';
 
       try {
-        const res = await fetch(`${APPS_SCRIPT_URL}?action=fetch`);
-        const data = await res.json();
+        // 1. Pehle chhota version check karein
+        const verRes = await fetch(`${APPS_SCRIPT_URL}?action=version`);
+        const verData = await verRes.json();
+        const currentLocalVer = localStorage.getItem("lastSyncTime") || "";
 
-        if (data.status !== "ok" || !Array.isArray(data.rows) || data.rows.length === 0) {
+        if (verData.status === "ok" && verData.updatedAt && verData.updatedAt === currentLocalVer && verData.rowCount > 0) {
           progressBox.classList.add('hidden');
-          showNoDataBanner();
-          alert("Google Sheet me abhi koi data nahi hai.");
+          setReadyBanner(verData.rowCount, currentLocalVer);
           return;
         }
 
-        progressBar.style.width = '60%';
-        progressPercent.innerText = '60%';
-        progressCount.innerText = 'Clearing old offline cache...';
+        // 2. Compressed file download karein
+        progressBar.style.width = '45%';
+        progressPercent.innerText = '45%';
+        progressCount.innerText = 'Downloading compressed file...';
 
-        const headers = (data.headers && data.headers.length === 18) ? data.headers : DEFAULT_TRIMMED_HEADERS;
-        localStorage.setItem("miReportHeaders", JSON.stringify(headers));
+        const res = await fetch(`${APPS_SCRIPT_URL}?action=fetch`);
+        const data = await res.json();
 
-        const clearTx = db.transaction("meters", "readwrite");
-        clearTx.objectStore("meters").clear();
-        await new Promise(resolve => { clearTx.oncomplete = resolve; });
-
-        progressBar.style.width = '80%';
-        progressPercent.innerText = '80%';
-        progressCount.innerText = `Saving ${data.rows.length.toLocaleString()} records offline...`;
-
-        const CHUNK = 3000;
-        for (let i = 0; i < data.rows.length; i += CHUNK) {
-          const slice = data.rows.slice(i, i + CHUNK);
-          const writeTx = db.transaction("meters", "readwrite");
-          const store = writeTx.objectStore("meters");
-          for (let j = 0; j < slice.length; j++) {
-            store.add(buildRecordFromTrimmedRow(slice[j]));
-          }
-          await new Promise(resolve => { writeTx.oncomplete = resolve; });
+        if (data.status !== "ok" || !data.gzBase64) {
+          progressBox.classList.add('hidden');
+          showNoDataBanner();
+          alert("Drive par abhi koi data file upload nahi hui hai.");
+          return;
         }
 
-        const syncLabel = data.updatedAt ? `Sheet: ${data.updatedAt}` : `Synced now`;
-        localStorage.setItem("lastSyncTime", syncLabel);
+        // 3. Decompress karein
+        progressBar.style.width = '70%';
+        progressPercent.innerText = '70%';
+        progressCount.innerText = 'Unzipping records...';
 
+        const jsonText = await gunzipBase64ToString(data.gzBase64);
+        const parsed = JSON.parse(jsonText);
+        const rows = parsed.rows || [];
+        const headers = (parsed.headers && parsed.headers.length === 18) ? parsed.headers : DEFAULT_TRIMMED_HEADERS;
+        localStorage.setItem("miReportHeaders", JSON.stringify(headers));
+
+        // 4. Purana IndexedDB clear karke naya save karein
+        const clearTx = db.transaction("meters", "readwrite");
+        clearTx.objectStore("meters").clear();
+        await new Promise(r => { clearTx.oncomplete = r; });
+
+        const CHUNK = 4000;
+        for (let i = 0; i < rows.length; i += CHUNK) {
+          const slice = rows.slice(i, i + CHUNK);
+          const writeTx = db.transaction("meters", "readwrite");
+          const store = writeTx.objectStore("meters");
+          for (let j = 0; j < slice.length; j++) store.add(buildRecordFromTrimmedRow(slice[j]));
+          await new Promise(r => { writeTx.oncomplete = r; });
+        }
+
+        const syncLabel = data.updatedAt || "Synced now";
+        localStorage.setItem("lastSyncTime", syncLabel);
         progressBar.style.width = '100%';
         progressPercent.innerText = '100%';
-        setTimeout(() => progressBox.classList.add('hidden'), 400);
-        setReadyBanner(data.rows.length, syncLabel);
+        setTimeout(() => progressBox.classList.add('hidden'), 300);
+        setReadyBanner(rows.length, syncLabel);
 
       } catch (err) {
         progressBox.classList.add('hidden');
         statusBox.className = "bg-red-50 border border-red-200 text-red-800 text-xs px-3 py-2 rounded-xl";
-        statusText.innerHTML = `<span>❌ Sync failed. Check internet connection.</span>`;
+        statusText.innerHTML = `<span>❌ Sync failed: ${err.message}</span>`;
       } finally {
         syncBtn.disabled = false;
         syncBtn.classList.remove('opacity-50');
       }
     }
 
-    // --- CSV STREAM PROCESSOR + GOOGLE SHEET UPLOAD (ADMIN ONLY) ---
+    // --- STREAMING PARSER FOR BOTH .CSV AND .HTML (100MB+ SUPPORT) ---
     function formatReadableDate(val) {
       if (!val || val === '-' || String(val).toLowerCase() === 'null') return '';
       const num = Number(val);
@@ -618,18 +533,80 @@
       return String(val).split('T')[0].split(' ')[0];
     }
 
+    function decodeHtmlEntities(str) {
+      return str
+        .replace(/&amp;/g, '&')
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>')
+        .replace(/&quot;/g, '"')
+        .replace(/&#39;|&apos;/g, "'")
+        .replace(/&nbsp;/g, ' ')
+        .trim();
+    }
+
+    async function parseHtmlTableStream(file, onRow) {
+      const reader = file.stream().getReader();
+      const decoder = new TextDecoder("utf-8");
+      let buffer = "";
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+
+        let trEndIdx;
+        while ((trEndIdx = buffer.toLowerCase().indexOf("</tr>")) !== -1) {
+          const trStartIdx = buffer.toLowerCase().lastIndexOf("<tr", trEndIdx);
+          if (trStartIdx !== -1) {
+            const trBlock = buffer.slice(trStartIdx, trEndIdx + 5);
+            const cellMatches = trBlock.match(/<t[dh][^>]*>[\s\S]*?<\/t[dh]>/gi);
+            if (cellMatches && cellMatches.length >= 50) {
+              const row = cellMatches.map(c => decodeHtmlEntities(c.replace(/<[^>]+>/g, '')));
+              onRow(row);
+            }
+          }
+          buffer = buffer.slice(trEndIdx + 5);
+        }
+        if (buffer.length > 500000) buffer = buffer.slice(-200000);
+      }
+    }
+
+    async function parseCsvStream(file, onRow) {
+      const reader = file.stream().getReader();
+      const decoder = new TextDecoder("utf-8");
+      let curRow = [], curField = '', inQuotes = false;
+      const clean = (val) => (val || '').replace(/^["']|["']$/g, '').replace(/\r/g, '').trim();
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        const text = decoder.decode(value, { stream: true });
+        for (let i = 0; i < text.length; i++) {
+          const char = text[i];
+          if (char === '"') { inQuotes = !inQuotes; }
+          else if (char === ',' && !inQuotes) { curRow.push(curField); curField = ''; }
+          else if ((char === '\n' || char === '\r') && !inQuotes) {
+            if (char === '\r' && text[i + 1] === '\n') i++;
+            curRow.push(curField);
+            curField = '';
+            onRow(curRow.map(clean));
+            curRow = [];
+          } else { curField += char; }
+        }
+      }
+      if (curField.length > 0 || curRow.length > 0) {
+        curRow.push(curField);
+        onRow(curRow.map(clean));
+      }
+    }
+
     document.getElementById('excelInput').addEventListener('change', async function(e) {
       const file = e.target.files[0];
       if (!file) return;
 
-      if (sessionStorage.getItem("userRole") !== "admin") {
-        alert("Only Admin can upload new CSV data.");
-        e.target.value = '';
-        return;
-      }
-
+      if (!isAdminUnlocked()) { alert("Only Admin can upload files."); e.target.value = ''; return; }
       if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("PASTE_YOUR")) {
-        alert("Please paste your Google Apps Script Web App URL in APPS_SCRIPT_URL first.");
+        alert("Please paste your Google Drive Web App URL first.");
         e.target.value = '';
         return;
       }
@@ -642,135 +619,90 @@
       const progressCount = document.getElementById('progressCount');
 
       statusBox.className = "bg-blue-50 border border-blue-200 text-blue-900 text-xs px-3 py-2 rounded-xl space-y-1.5";
-      statusText.innerHTML = `<span>⏳ Filtering required columns from CSV...</span>`;
+      statusText.innerHTML = `<span>⚡ Extracting 18 required columns (${(file.size / (1024 * 1024)).toFixed(1)} MB)...</span>`;
       progressBox.classList.remove('hidden');
-      progressBar.style.width = '10%';
-      progressPercent.innerText = '10%';
-      progressCount.innerText = 'Reading file...';
+      progressBar.style.width = '15%';
+      progressPercent.innerText = '15%';
+      progressCount.innerText = 'Streaming file...';
 
       try {
-        const stream = file.stream();
-        const reader = stream.getReader();
-        const decoder = new TextDecoder("utf-8");
-
         let isFirstRow = true;
         let trimmedHeaders = [...DEFAULT_TRIMMED_HEADERS];
         const allTrimmedRows = [];
 
-        let curRow = [];
-        let curField = '';
-        let inQuotes = false;
-
-        const clean = (val) => (val || '').replace(/^["']|["']$/g, '').replace(/\r/g, '').trim();
-
-        function handleRow(r) {
+        const processRow = (r) => {
+          if (r.length < 50) return;
           if (isFirstRow) {
             isFirstRow = false;
-            const extractedHeaders = REQUIRED_INDICES.map((colIdx, i) => clean(r[colIdx]) || DEFAULT_TRIMMED_HEADERS[i]);
-            trimmedHeaders = extractedHeaders;
+            trimmedHeaders = REQUIRED_INDICES.map((colIdx, i) => (r[colIdx] || '').trim() || DEFAULT_TRIMMED_HEADERS[i]);
             localStorage.setItem("miReportHeaders", JSON.stringify(trimmedHeaders));
             return;
           }
-          if (r.length < 50) return;
-
           const tRow = REQUIRED_INDICES.map((colIdx, idx) => {
-            let val = clean(r[colIdx]);
+            let val = (r[colIdx] || '').trim();
             if (idx === 3 || idx === 5) val = val.toUpperCase();
             if (idx === 9 || idx === 12 || idx === 15) val = formatReadableDate(val);
             return val;
           });
-
           allTrimmedRows.push(tRow);
+        };
+
+        const isHtml = file.name.toLowerCase().endsWith(".html") || file.name.toLowerCase().endsWith(".htm");
+        if (isHtml) {
+          await parseHtmlTableStream(file, processRow);
+        } else {
+          await parseCsvStream(file, processRow);
         }
 
-        while (true) {
-          const { done, value } = await reader.read();
-          if (done) break;
+        if (allTrimmedRows.length === 0) throw new Error("No valid rows found in file.");
 
-          const text = decoder.decode(value, { stream: true });
-          for (let i = 0; i < text.length; i++) {
-            const char = text[i];
-            if (char === '"') {
-              inQuotes = !inQuotes;
-            } else if (char === ',' && !inQuotes) {
-              curRow.push(curField);
-              curField = '';
-            } else if ((char === '\n' || char === '\r') && !inQuotes) {
-              if (char === '\r' && text[i + 1] === '\n') i++;
-              curRow.push(curField);
-              curField = '';
-              handleRow(curRow);
-              curRow = [];
-            } else {
-              curField += char;
-            }
-          }
-        }
+        // 1. Gzip Compress in Browser
+        progressBar.style.width = '50%';
+        progressPercent.innerText = '50%';
+        progressCount.innerText = `Compressing ${allTrimmedRows.length.toLocaleString()} rows...`;
 
-        if (curField.length > 0 || curRow.length > 0) {
-          curRow.push(curField);
-          handleRow(curRow);
-        }
+        const payloadJson = JSON.stringify({ headers: trimmedHeaders, rows: allTrimmedRows });
+        const gzBase64 = await gzipStringToBase64(payloadJson);
+        const compressedMB = ((gzBase64.length * 0.75) / (1024 * 1024)).toFixed(2);
 
-        if (allTrimmedRows.length === 0) {
-          throw new Error("No valid rows found in CSV.");
-        }
+        // 2. Single Upload Request to Google Drive
+        progressBar.style.width = '75%';
+        progressPercent.innerText = '75%';
+        progressCount.innerText = `Uploading ${compressedMB} MB to Drive...`;
 
-        progressBar.style.width = '30%';
-        progressPercent.innerText = '30%';
-        progressCount.innerText = `Updating local DB (${allTrimmedRows.length.toLocaleString()})...`;
+        const resp = await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            rowCount: allTrimmedRows.length,
+            gzBase64: gzBase64
+          })
+        });
+        const result = await resp.json();
+        if (result.status !== "ok") throw new Error(result.message || "Drive upload failed");
 
+        // 3. Local IndexedDB Update
         if (db) {
           const clearTx = db.transaction("meters", "readwrite");
           clearTx.objectStore("meters").clear();
-          await new Promise(res => { clearTx.oncomplete = res; });
+          await new Promise(r => { clearTx.oncomplete = r; });
 
-          const LOCAL_CHUNK = 3000;
-          for (let i = 0; i < allTrimmedRows.length; i += LOCAL_CHUNK) {
-            const slice = allTrimmedRows.slice(i, i + LOCAL_CHUNK);
+          const CHUNK = 4000;
+          for (let i = 0; i < allTrimmedRows.length; i += CHUNK) {
+            const slice = allTrimmedRows.slice(i, i + CHUNK);
             const tx = db.transaction("meters", "readwrite");
             const store = tx.objectStore("meters");
-            for (let j = 0; j < slice.length; j++) {
-              store.add(buildRecordFromTrimmedRow(slice[j]));
-            }
-            await new Promise(res => { tx.oncomplete = res; });
+            for (let j = 0; j < slice.length; j++) store.add(buildRecordFromTrimmedRow(slice[j]));
+            await new Promise(r => { tx.oncomplete = r; });
           }
         }
 
-        statusText.innerHTML = `<span>☁️ Uploading ${allTrimmedRows.length.toLocaleString()} rows to Google Sheet...</span>`;
-        const UPLOAD_BATCH = 5000;
-        const totalBatches = Math.ceil(allTrimmedRows.length / UPLOAD_BATCH);
-
-        for (let b = 0; b < totalBatches; b++) {
-          const start = b * UPLOAD_BATCH;
-          const batchRows = allTrimmedRows.slice(start, start + UPLOAD_BATCH);
-          const pct = 35 + Math.round(((b + 1) / totalBatches) * 65);
-
-          progressBar.style.width = `${pct}%`;
-          progressPercent.innerText = `${pct}%`;
-          progressCount.innerText = `Uploading batch ${b + 1} of ${totalBatches}...`;
-
-          const resp = await fetch(APPS_SCRIPT_URL, {
-            method: "POST",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify({
-              isFirstBatch: b === 0,
-              isLastBatch: b === totalBatches - 1,
-              headers: b === 0 ? trimmedHeaders : [],
-              rows: batchRows
-            })
-          });
-
-          const result = await resp.json();
-          if (result.status !== "ok") {
-            throw new Error(result.message || "Google Sheet upload failed");
-          }
-        }
-
-        const nowLabel = "Uploaded now";
-        localStorage.setItem("lastSyncTime", nowLabel);
-        progressBox.classList.add('hidden');
-        setReadyBanner(allTrimmedRows.length, nowLabel);
+        const syncLabel = result.updatedAt || "Uploaded now";
+        localStorage.setItem("lastSyncTime", syncLabel);
+        progressBar.style.width = '100%';
+        progressPercent.innerText = '100%';
+        setTimeout(() => progressBox.classList.add('hidden'), 300);
+        setReadyBanner(allTrimmedRows.length, `${syncLabel} (${compressedMB} MB)`);
 
       } catch (err) {
         statusBox.className = "bg-red-50 border border-red-200 text-red-800 text-xs px-3 py-2 rounded-xl";
@@ -781,70 +713,34 @@
       }
     });
 
-    // --- SCANNED LOG MANAGEMENT ---
+    // --- SCANNED LOG & SEARCH ---
     function updateScannedCountUI() {
       if (!db || !db.objectStoreNames.contains("scanned_log")) return;
-      try {
-        const tx = db.transaction("scanned_log", "readonly");
-        const countReq = tx.objectStore("scanned_log").count();
-        countReq.onsuccess = function() {
-          const count = countReq.result;
-          const badge = document.getElementById('scannedCountBadge');
-          const dlBtn = document.getElementById('downloadCsvBtn');
-          const clrBtn = document.getElementById('clearLogBtn');
-
-          badge.innerText = `${count} ${count === 1 ? 'Meter' : 'Meters'}`;
-          if (count > 0) {
-            dlBtn.disabled = false;
-            clrBtn.classList.remove('hidden');
-          } else {
-            dlBtn.disabled = true;
-            clrBtn.classList.add('hidden');
-          }
-        };
-      } catch (e) {}
+      const tx = db.transaction("scanned_log", "readonly");
+      const countReq = tx.objectStore("scanned_log").count();
+      countReq.onsuccess = function() {
+        const count = countReq.result;
+        document.getElementById('scannedCountBadge').innerText = `${count} ${count === 1 ? 'Meter' : 'Meters'}`;
+        document.getElementById('downloadCsvBtn').disabled = count === 0;
+        document.getElementById('clearLogBtn').classList.toggle('hidden', count === 0);
+      };
     }
 
     function addToScannedLog(record) {
       if (!db || !db.objectStoreNames.contains("scanned_log")) return;
       const dupAlert = document.getElementById('duplicateAlert');
-
       const tx = db.transaction("scanned_log", "readwrite");
       const store = tx.objectStore("scanned_log");
       const getAllReq = store.getAll();
-
       getAllReq.onsuccess = function() {
         const items = getAllReq.result || [];
-        const exists = items.some(item =>
-          (record.barcode && item.barcode === record.barcode) ||
-          (record.newMeter && item.newMeter === record.newMeter)
-        );
-
-        if (exists) {
-          dupAlert.classList.remove('hidden');
-          return;
-        }
-
+        const exists = items.some(item => (record.barcode && item.barcode === record.barcode) || (record.newMeter && item.newMeter === record.newMeter));
+        if (exists) { dupAlert.classList.remove('hidden'); return; }
         dupAlert.classList.add('hidden');
         const now = new Date();
         const timestamp = now.toLocaleDateString('en-GB') + ' ' + now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-
-        store.add({
-          scanTime: timestamp,
-          barcode: record.barcode || '',
-          newMeter: record.newMeter || '',
-          rawRow: record.rawRow || [
-            record.division, record.consumerId, record.consumerName, record.barcode,
-            record.oldMeter, record.newMeter, record.technician, record.qcStatus,
-            record.contractorReject, record.contractorDate, record.contractorBy,
-            record.intellismartReject, record.intellismartDate, record.intellismartBy,
-            record.discomReject, record.discomDate, record.discomBy, record.noOfRejections
-          ]
-        });
-
-        tx.oncomplete = function() {
-          updateScannedCountUI();
-        };
+        store.add({ scanTime: timestamp, barcode: record.barcode || '', newMeter: record.newMeter || '', rawRow: record.rawRow || [] });
+        tx.oncomplete = updateScannedCountUI;
       };
     }
 
@@ -853,58 +749,31 @@
       if (confirm("Are you sure you want to clear the scanned meters list?")) {
         const tx = db.transaction("scanned_log", "readwrite");
         tx.objectStore("scanned_log").clear();
-        tx.oncomplete = function() {
-          updateScannedCountUI();
-          document.getElementById('duplicateAlert').classList.add('hidden');
-        };
+        tx.oncomplete = () => { updateScannedCountUI(); document.getElementById('duplicateAlert').classList.add('hidden'); };
       }
     }
 
     async function downloadScannedCSV() {
       if (!db) return;
-
       const tx = db.transaction("scanned_log", "readonly");
-      const items = await new Promise(res => {
-        const r = tx.objectStore("scanned_log").getAll();
-        r.onsuccess = () => res(r.result || []);
-      });
-
+      const items = await new Promise(res => { const r = tx.objectStore("scanned_log").getAll(); r.onsuccess = () => res(r.result || []); });
       if (items.length === 0) return;
 
       let savedHeaders = [...DEFAULT_TRIMMED_HEADERS];
       try {
-        const hStr = localStorage.getItem("miReportHeaders");
-        if (hStr) {
-          const parsed = JSON.parse(hStr);
-          if (Array.isArray(parsed) && parsed.length === 18) savedHeaders = parsed;
-        }
+        const parsed = JSON.parse(localStorage.getItem("miReportHeaders") || "[]");
+        if (Array.isArray(parsed) && parsed.length === 18) savedHeaders = parsed;
       } catch (e) {}
 
-      const escapeCSV = (val) => {
-        const str = String(val !== undefined && val !== null ? val : '').replace(/"/g, '""');
-        return `"${str}"`;
-      };
+      const escapeCSV = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
+      const csvRows = [["Sr No", "Scan Time", ...savedHeaders.map(escapeCSV)].join(",")];
+      items.forEach((item, i) => csvRows.push([i + 1, escapeCSV(item.scanTime), ...(item.rawRow || []).map(escapeCSV)].join(",")));
 
-      const fullHeaders = ["Sr No", "Scan Time", ...savedHeaders.map(h => escapeCSV(h))];
-      const csvRows = [fullHeaders.join(",")];
-
-      items.forEach((item, index) => {
-        const cols = Array.isArray(item.rawRow) ? item.rawRow : [];
-        csvRows.push([
-          index + 1,
-          escapeCSV(item.scanTime),
-          ...cols.map(cell => escapeCSV(cell))
-        ].join(","));
-      });
-
-      const csvContent = "\uFEFF" + csvRows.join("\n");
-      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const blob = new Blob(["\uFEFF" + csvRows.join("\n")], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
-
-      const dateStr = new Date().toISOString().slice(0, 10);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `Scanned_MI_Report_${dateStr}.csv`;
+      a.download = `Scanned_MI_Report_${new Date().toISOString().slice(0, 10)}.csv`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -914,138 +783,81 @@
     function cleanScanText(text) {
       if (!text) return '';
       let clean = text.trim();
-      if (clean.includes('|')) {
-        return clean.split('|')[0].trim();
-      }
-      return clean;
+      return clean.includes('|') ? clean.split('|')[0].trim() : clean;
     }
 
     function searchRecord(val) {
       const q = cleanScanText(val).toUpperCase();
       if (!q || !db) return;
-
-      try {
-        const tx = db.transaction("meters", "readonly");
-        const store = tx.objectStore("meters");
-        const barcodeIdx = store.index("barcode");
-        const newMeterIdx = store.index("newMeter");
-
-        const req1 = barcodeIdx.get(q);
-        req1.onsuccess = function() {
-          if (req1.result) {
-            displayResult(req1.result);
-          } else {
-            const req2 = newMeterIdx.get(q);
-            req2.onsuccess = function() {
-              displayResult(req2.result);
-            };
-          }
-        };
-      } catch (e) {}
+      const tx = db.transaction("meters", "readonly");
+      const store = tx.objectStore("meters");
+      const req1 = store.index("barcode").get(q);
+      req1.onsuccess = function() {
+        if (req1.result) displayResult(req1.result);
+        else {
+          const req2 = store.index("newMeter").get(q);
+          req2.onsuccess = () => displayResult(req2.result);
+        }
+      };
     }
 
     function displayResult(found) {
       const resCard = document.getElementById('resultCard');
       const notFound = document.getElementById('notFoundCard');
+      if (!found) { resCard.classList.add('hidden'); notFound.classList.remove('hidden'); return; }
 
-      if (found) {
-        notFound.classList.add('hidden');
-        resCard.classList.remove('hidden');
+      notFound.classList.add('hidden');
+      resCard.classList.remove('hidden');
+      addToScannedLog(found);
 
-        addToScannedLog(found);
+      document.getElementById('resName').innerText = found.consumerName || '-';
+      document.getElementById('resConsumerId').innerText = found.consumerId || '-';
+      document.getElementById('resOldMeter').innerText = found.oldMeter || '-';
+      document.getElementById('resNewMeter').innerText = found.newMeter || '-';
+      document.getElementById('resBarcode').innerText = found.barcode || '-';
+      document.getElementById('resDivision').innerText = found.division || '-';
+      document.getElementById('resTechnician').innerText = found.technician || '-';
 
-        document.getElementById('resName').innerText = found.consumerName || '-';
-        document.getElementById('resConsumerId').innerText = found.consumerId || '-';
-        document.getElementById('resOldMeter').innerText = found.oldMeter || '-';
-        document.getElementById('resNewMeter').innerText = found.newMeter || '-';
-        document.getElementById('resBarcode').innerText = found.barcode || '-';
-        document.getElementById('resDivision').innerText = found.division || '-';
-        document.getElementById('resTechnician').innerText = found.technician || '-';
+      const st = document.getElementById('resStatus');
+      const rawStatus = (found.qcStatus || '').trim();
+      const sLower = rawStatus.toLowerCase();
+      st.innerText = rawStatus || 'N/A';
+      if (sLower === 'approved') st.className = "px-3 py-1 rounded-md text-xs font-bold text-white bg-green-600";
+      else if (sLower.includes('pending@discom')) st.className = "px-3 py-1 rounded-md text-xs font-bold text-white bg-blue-600";
+      else if (sLower.includes('reject')) st.className = "px-3 py-1 rounded-md text-xs font-bold text-white bg-red-600";
+      else st.className = "px-3 py-1 rounded-md text-xs font-bold text-white bg-amber-600";
 
-        const st = document.getElementById('resStatus');
-        const rawStatus = (found.qcStatus || '').trim();
-        const sLower = rawStatus.toLowerCase();
-        st.innerText = rawStatus || 'N/A';
+      const metaBox = document.getElementById('rejectionMetaBox');
+      const isVal = (v) => v && v !== '-' && String(v).toLowerCase() !== 'null' && String(v).toLowerCase() !== 'undefined';
+      let rDate = '', rBy = '', rRemark = '';
+      if (isVal(found.intellismartDate) || isVal(found.intellismartBy) || isVal(found.intellismartReject)) {
+        rDate = found.intellismartDate; rBy = found.intellismartBy; rRemark = found.intellismartReject;
+      } else if (isVal(found.contractorDate) || isVal(found.contractorBy) || isVal(found.contractorReject)) {
+        rDate = found.contractorDate; rBy = found.contractorBy; rRemark = found.contractorReject;
+      } else if (isVal(found.discomDate) || isVal(found.discomBy) || isVal(found.discomReject)) {
+        rDate = found.discomDate; rBy = found.discomBy; rRemark = found.discomReject;
+      }
 
-        if (sLower === 'approved') {
-          st.className = "px-3 py-1 rounded-md text-xs font-bold text-white bg-green-600";
-        } else if (sLower.includes('pending@discom')) {
-          st.className = "px-3 py-1 rounded-md text-xs font-bold text-white bg-blue-600";
-        } else if (sLower.includes('reject')) {
-          st.className = "px-3 py-1 rounded-md text-xs font-bold text-white bg-red-600";
-        } else {
-          st.className = "px-3 py-1 rounded-md text-xs font-bold text-white bg-amber-600";
-        }
-
-        const metaBox = document.getElementById('rejectionMetaBox');
-        const dateEl = document.getElementById('resRejectionDate');
-        const byEl = document.getElementById('resRejectedBy');
+      if (isVal(rDate) || isVal(rBy) || isVal(rRemark)) {
+        metaBox.classList.remove('hidden');
+        document.getElementById('resRejectionDate').innerText = isVal(rDate) ? rDate : 'N/A';
+        document.getElementById('resRejectedBy').innerText = isVal(rBy) ? rBy : 'N/A';
         const remRow = document.getElementById('resRemarkRow');
-        const remText = document.getElementById('resRemarkText');
-
-        const isVal = (v) => v && v !== '-' && String(v).toLowerCase() !== 'null' && String(v).toLowerCase() !== 'undefined';
-
-        let rDate = '';
-        let rBy = '';
-        let rRemark = '';
-
-        if (isVal(found.intellismartDate) || isVal(found.intellismartBy) || isVal(found.intellismartReject)) {
-          rDate = found.intellismartDate;
-          rBy = found.intellismartBy;
-          rRemark = found.intellismartReject;
-        } else if (isVal(found.contractorDate) || isVal(found.contractorBy) || isVal(found.contractorReject)) {
-          rDate = found.contractorDate;
-          rBy = found.contractorBy;
-          rRemark = found.contractorReject;
-        } else if (isVal(found.discomDate) || isVal(found.discomBy) || isVal(found.discomReject)) {
-          rDate = found.discomDate;
-          rBy = found.discomBy;
-          rRemark = found.discomReject;
-        }
-
-        if (isVal(rDate) || isVal(rBy) || isVal(rRemark)) {
-          metaBox.classList.remove('hidden');
-          dateEl.innerText = isVal(rDate) ? rDate : 'N/A';
-          byEl.innerText = isVal(rBy) ? rBy : 'N/A';
-
-          if (isVal(rRemark)) {
-            remRow.classList.remove('hidden');
-            remText.innerText = rRemark;
-          } else {
-            remRow.classList.add('hidden');
-          }
-        } else {
-          metaBox.classList.add('hidden');
-        }
-
+        if (isVal(rRemark)) { remRow.classList.remove('hidden'); document.getElementById('resRemarkText').innerText = rRemark; }
+        else remRow.classList.add('hidden');
       } else {
-        resCard.classList.add('hidden');
-        notFound.classList.remove('hidden');
+        metaBox.classList.add('hidden');
       }
     }
 
-    document.getElementById('searchBtn').addEventListener('click', () => {
-      searchRecord(document.getElementById('manualInput').value);
-    });
+    document.getElementById('searchBtn').addEventListener('click', () => searchRecord(document.getElementById('manualInput').value));
+    document.getElementById('manualInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') searchRecord(e.target.value); });
 
-    document.getElementById('manualInput').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') searchRecord(e.target.value);
-    });
-
-    // --- DUAL-MODE SCANNER ENGINE ---
-    let isScanning = false;
-    let mediaStream = null;
-    let scanLoopId = null;
-    let html5QrCode = null;
-    let lastScannedCode = "";
-    let lastScannedTime = 0;
+    // --- SCANNER ENGINE ---
+    let isScanning = false, mediaStream = null, scanLoopId = null, html5QrCode = null, lastScannedCode = "", lastScannedTime = 0;
 
     document.getElementById('scanBtn').addEventListener('click', async () => {
-      if (isScanning) {
-        stopScanner();
-        return;
-      }
-
+      if (isScanning) { stopScanner(); return; }
       const wrapper = document.getElementById('scannerWrapper');
       const nativeVid = document.getElementById('nativeVideo');
       const readerDiv = document.getElementById('reader');
@@ -1062,7 +874,6 @@
         if (!isScanning) return;
         const cleanVal = cleanScanText(rawText).toUpperCase();
         const now = Date.now();
-
         if (scanMode === 'single') {
           playScanBeep();
           document.getElementById('manualInput').value = cleanVal;
@@ -1070,118 +881,70 @@
           searchRecord(cleanVal);
           return;
         }
-
-        if (cleanVal === lastScannedCode && (now - lastScannedTime) < 1800) {
-          return;
-        }
-
+        if (cleanVal === lastScannedCode && (now - lastScannedTime) < 1800) return;
         lastScannedCode = cleanVal;
         lastScannedTime = now;
-
         playScanBeep();
         document.getElementById('manualInput').value = cleanVal;
         searchRecord(cleanVal);
-
         pulseBadge.innerText = `✅ Scanned: ${cleanVal}`;
-        setTimeout(() => {
-          if (isScanning && scanMode === 'continuous') {
-            pulseBadge.innerText = "⚡ Continuous Scan Active";
-          }
-        }, 1200);
+        setTimeout(() => { if (isScanning && scanMode === 'continuous') pulseBadge.innerText = "⚡ Continuous Scan Active"; }, 1200);
       };
 
       if ('BarcodeDetector' in window && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
         try {
           nativeVid.classList.remove('hidden');
           readerDiv.classList.add('hidden');
-
-          mediaStream = await navigator.mediaDevices.getUserMedia({
-            video: { facingMode: "environment" },
-            audio: false
-          });
-
-          if (!isScanning) {
-            mediaStream.getTracks().forEach(t => t.stop());
-            return;
-          }
-
+          mediaStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false });
+          if (!isScanning) { mediaStream.getTracks().forEach(t => t.stop()); return; }
           nativeVid.srcObject = mediaStream;
           await nativeVid.play();
-
-          const detector = new BarcodeDetector({
-            formats: ['qr_code', 'code_128', 'code_39', 'ean_13', 'data_matrix']
-          });
-
+          const detector = new BarcodeDetector({ formats: ['qr_code', 'code_128', 'code_39', 'ean_13', 'data_matrix'] });
           const detectFrame = async () => {
             if (!isScanning) return;
             if (nativeVid.readyState >= 2) {
               try {
                 const codes = await detector.detect(nativeVid);
-                if (codes && codes.length > 0) {
-                  handleDecoded(codes[0].rawValue);
-                  if (!isScanning) return;
-                }
+                if (codes && codes.length > 0) { handleDecoded(codes[0].rawValue); if (!isScanning) return; }
               } catch (e) {}
             }
             scanLoopId = requestAnimationFrame(detectFrame);
           };
-
           scanLoopId = requestAnimationFrame(detectFrame);
           return;
-        } catch (err) {
-          nativeVid.classList.add('hidden');
-        }
+        } catch (err) { nativeVid.classList.add('hidden'); }
       }
 
       try {
         readerDiv.classList.remove('hidden');
         readerDiv.innerHTML = "";
         html5QrCode = new Html5Qrcode("reader");
-
-        await html5QrCode.start(
-          { facingMode: "environment" },
-          { fps: 20, experimentalFeatures: { useBarCodeDetectorIfSupported: true } },
-          (decodedText) => handleDecoded(decodedText),
-          () => {}
-        );
+        await html5QrCode.start({ facingMode: "environment" }, { fps: 20, experimentalFeatures: { useBarCodeDetectorIfSupported: true } }, handleDecoded, () => {});
       } catch (fallbackErr) {
-        alert("Unable to start camera. Please allow camera permission in your browser settings.");
+        alert("Unable to start camera. Please allow camera permission.");
         stopScanner();
       }
     });
 
     function stopScanner() {
       isScanning = false;
-      const wrapper = document.getElementById('scannerWrapper');
+      if (scanLoopId) { cancelAnimationFrame(scanLoopId); scanLoopId = null; }
+      if (mediaStream) { mediaStream.getTracks().forEach(t => t.stop()); mediaStream = null; }
       const nativeVid = document.getElementById('nativeVideo');
-      const readerDiv = document.getElementById('reader');
-      const btnText = document.getElementById('scanBtnText');
-
-      if (scanLoopId) {
-        cancelAnimationFrame(scanLoopId);
-        scanLoopId = null;
-      }
-
-      if (mediaStream) {
-        mediaStream.getTracks().forEach(track => track.stop());
-        mediaStream = null;
-      }
       nativeVid.srcObject = null;
       nativeVid.classList.add('hidden');
-
       if (html5QrCode) {
         html5QrCode.stop().catch(() => {}).finally(() => {
-          readerDiv.innerHTML = "";
-          readerDiv.classList.add('hidden');
+          document.getElementById('reader').innerHTML = "";
+          document.getElementById('reader').classList.add('hidden');
           html5QrCode = null;
         });
       }
-
-      wrapper.classList.add('hidden');
-      btnText.innerText = "Open High-Speed Scanner";
+      document.getElementById('scannerWrapper').classList.add('hidden');
+      document.getElementById('scanBtnText').innerText = "Open High-Speed Scanner";
     }
 
-    window.addEventListener('DOMContentLoaded', checkAuth);
+    window.addEventListener('DOMContentLoaded', initApp);
   </script>
 </body>
 </html>
