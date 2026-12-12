@@ -72,11 +72,11 @@
       <button type="button" onclick="closeAdminModal()" class="absolute top-3 right-3 text-slate-400 hover:text-slate-700 text-lg font-bold px-2">✕</button>
       <div>
         <h2 class="text-base font-bold text-slate-900">Admin Access</h2>
-        <p class="text-xs text-slate-500 mt-0.5">Enter Admin Password to upload MI Report (.csv or .html)</p>
+        <p class="text-xs text-slate-500 mt-0.5">Enter Admin Password to enable MI Report upload (.csv or .html)</p>
       </div>
       <div class="space-y-2">
         <input type="password" id="passInput" placeholder="Admin Password" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-center text-sm tracking-wider focus:outline-none focus:ring-2 focus:ring-blue-600 bg-slate-50">
-        <p id="passError" class="text-xs text-red-600 font-semibold hidden">Incorrect Admin password.</p>
+        <p id="passError" class="text-xs text-red-600 font-semibold hidden">Incorrect Admin password. Please try again.</p>
       </div>
       <div class="flex gap-2">
         <button type="button" onclick="closeAdminModal()" class="w-1/3 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold rounded-xl text-xs transition">Cancel</button>
@@ -118,6 +118,7 @@
     </header>
 
     <main class="max-w-md mx-auto p-3.5 space-y-3.5">
+      <!-- Status & Progress Banner -->
       <div id="statusContainer" class="bg-slate-200/70 border border-slate-300 text-slate-700 text-xs px-3 py-2 rounded-xl space-y-1.5">
         <div id="statusText" class="font-medium flex items-center justify-between gap-2">
           <span>⏳ Loading offline records...</span>
@@ -214,15 +215,16 @@
         </div>
       </div>
 
+      <!-- Not Found Card -->
       <div id="notFoundCard" class="hidden bg-red-50 border border-red-200 rounded-xl p-4 text-center text-sm text-red-700 font-semibold">
-        No record found! Please check the Barcode/Meter number.
+        No record found! Please verify the Barcode or Meter Number.
       </div>
     </main>
   </div>
 
   <script>
-    // APNA NAYA GOOGLE DRIVE APPS SCRIPT WEB APP URL YAHA PASTE KAREIN
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw8Gx06h5p-jLR1Y3G_rXkRAJA9SFXEHVQcgvRUrmnDqPMW6BjO3WP8LEwb6HAq6QsKWw/exec";
+    // PASTE YOUR GOOGLE DRIVE APPS SCRIPT WEB APP URL BELOW
+    const APPS_SCRIPT_URL = "PASTE_YOUR_DRIVE_WEB_APP_URL_HERE";
     const ADMIN_KEY = "Admin@1234";
 
     let db = null;
@@ -407,7 +409,7 @@
       const countReq = tx.objectStore("meters").count();
       countReq.onsuccess = function() {
         if (countReq.result > 0) {
-          setReadyBanner(countReq.result, localStorage.getItem("lastSyncTime") || "");
+          setReadyBanner(countReq.result, localStorage.getItem("lastSyncVersion") || "");
         } else {
           showNoDataBanner();
         }
@@ -418,21 +420,31 @@
       const statusBox = document.getElementById('statusContainer');
       const statusText = document.getElementById('statusText');
       statusBox.className = "bg-green-50 border border-green-200 text-green-800 text-xs px-3 py-2 rounded-xl space-y-1";
-      const timeTag = syncTime ? `<span class="text-[10px] text-green-700 font-normal shrink-0">${syncTime}</span>` : "";
-      statusText.innerHTML = `<span>✅ <b>${count.toLocaleString()}</b> Offline Ready</span>${timeTag}`;
+      const timeTag = syncTime ? `<span class="text-[10px] text-green-700 font-normal shrink-0">Updated: ${syncTime}</span>` : "";
+      statusText.innerHTML = `<span>✅ <b>${count.toLocaleString()}</b> Records Offline Ready</span>${timeTag}`;
+    }
+
+    function showAlreadyUpToDateBanner(count, syncTime = "") {
+      const statusBox = document.getElementById('statusContainer');
+      const statusText = document.getElementById('statusText');
+      statusBox.className = "bg-blue-50 border border-blue-200 text-blue-900 text-xs px-3 py-2 rounded-xl space-y-1";
+      statusText.innerHTML = `<span>ℹ️ Already synced with the latest MI Report (<b>${count.toLocaleString()}</b> records). Please contact Admin to upload newer MI Data.</span>`;
+      setTimeout(() => {
+        setReadyBanner(count, syncTime);
+      }, 6000);
     }
 
     function showNoDataBanner() {
       const statusBox = document.getElementById('statusContainer');
       const statusText = document.getElementById('statusText');
       statusBox.className = "bg-amber-50 border border-amber-200 text-amber-800 text-xs px-3 py-2 rounded-xl space-y-1";
-      statusText.innerHTML = `<span>⚠️ No Data. Tap <b>☁️ Sync</b> above to download.</span>`;
+      statusText.innerHTML = `<span>⚠️ No offline data found. Tap <b>☁️ Sync</b> above to download MI Report.</span>`;
     }
 
     // --- FAST SYNC FROM GOOGLE DRIVE (.json.gz) ---
     async function syncFromGoogleDrive() {
       if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("PASTE_YOUR")) {
-        alert("Please paste your Google Drive Web App URL first.");
+        alert("Configuration missing: Please paste your Google Drive Web App URL in APPS_SCRIPT_URL.");
         return;
       }
 
@@ -447,28 +459,29 @@
       syncBtn.disabled = true;
       syncBtn.classList.add('opacity-50');
       statusBox.className = "bg-blue-50 border border-blue-200 text-blue-900 text-xs px-3 py-2 rounded-xl space-y-1.5";
-      statusText.innerHTML = `<span>☁️ Checking latest Drive data...</span>`;
+      statusText.innerHTML = `<span>☁️ Checking for latest MI Report...</span>`;
       progressBox.classList.remove('hidden');
       progressBar.style.width = '20%';
       progressPercent.innerText = '20%';
-      progressCount.innerText = 'Checking version...';
+      progressCount.innerText = 'Checking server version...';
 
       try {
-        // 1. Pehle chhota version check karein
+        // 1. Check lightweight version timestamp first
         const verRes = await fetch(`${APPS_SCRIPT_URL}?action=version`);
         const verData = await verRes.json();
-        const currentLocalVer = localStorage.getItem("lastSyncTime") || "";
+        const currentLocalVer = localStorage.getItem("lastSyncVersion") || "";
 
         if (verData.status === "ok" && verData.updatedAt && verData.updatedAt === currentLocalVer && verData.rowCount > 0) {
           progressBox.classList.add('hidden');
-          setReadyBanner(verData.rowCount, currentLocalVer);
+          showAlreadyUpToDateBanner(verData.rowCount, currentLocalVer);
+          alert(`The latest MI Report (${verData.updatedAt}) is already synced on this device.\n\nPlease contact Admin if you need newer MI Data uploaded.`);
           return;
         }
 
-        // 2. Compressed file download karein
+        // 2. Download compressed file if newer version is available
         progressBar.style.width = '45%';
         progressPercent.innerText = '45%';
-        progressCount.innerText = 'Downloading compressed file...';
+        progressCount.innerText = 'Downloading compressed MI data...';
 
         const res = await fetch(`${APPS_SCRIPT_URL}?action=fetch`);
         const data = await res.json();
@@ -476,14 +489,14 @@
         if (data.status !== "ok" || !data.gzBase64) {
           progressBox.classList.add('hidden');
           showNoDataBanner();
-          alert("Drive par abhi koi data file upload nahi hui hai.");
+          alert("No MI Report is available on the server yet. Please ask Admin to upload the latest MI Data.");
           return;
         }
 
-        // 3. Decompress karein
+        // 3. Decompress Gzip payload
         progressBar.style.width = '70%';
         progressPercent.innerText = '70%';
-        progressCount.innerText = 'Unzipping records...';
+        progressCount.innerText = 'Extracting records...';
 
         const jsonText = await gunzipBase64ToString(data.gzBase64);
         const parsed = JSON.parse(jsonText);
@@ -491,7 +504,11 @@
         const headers = (parsed.headers && parsed.headers.length === 18) ? parsed.headers : DEFAULT_TRIMMED_HEADERS;
         localStorage.setItem("miReportHeaders", JSON.stringify(headers));
 
-        // 4. Purana IndexedDB clear karke naya save karein
+        // 4. Clear previous IndexedDB records and store updated records
+        progressBar.style.width = '85%';
+        progressPercent.innerText = '85%';
+        progressCount.innerText = `Saving ${rows.length.toLocaleString()} records offline...`;
+
         const clearTx = db.transaction("meters", "readwrite");
         clearTx.objectStore("meters").clear();
         await new Promise(r => { clearTx.oncomplete = r; });
@@ -505,17 +522,17 @@
           await new Promise(r => { writeTx.oncomplete = r; });
         }
 
-        const syncLabel = data.updatedAt || "Synced now";
-        localStorage.setItem("lastSyncTime", syncLabel);
+        const serverTimestamp = data.updatedAt || new Date().toLocaleString('en-GB');
+        localStorage.setItem("lastSyncVersion", serverTimestamp);
         progressBar.style.width = '100%';
         progressPercent.innerText = '100%';
         setTimeout(() => progressBox.classList.add('hidden'), 300);
-        setReadyBanner(rows.length, syncLabel);
+        setReadyBanner(rows.length, serverTimestamp);
 
       } catch (err) {
         progressBox.classList.add('hidden');
         statusBox.className = "bg-red-50 border border-red-200 text-red-800 text-xs px-3 py-2 rounded-xl";
-        statusText.innerHTML = `<span>❌ Sync failed: ${err.message}</span>`;
+        statusText.innerHTML = `<span>❌ Sync failed: ${err.message}. Please check your internet connection.</span>`;
       } finally {
         syncBtn.disabled = false;
         syncBtn.classList.remove('opacity-50');
@@ -604,9 +621,13 @@
       const file = e.target.files[0];
       if (!file) return;
 
-      if (!isAdminUnlocked()) { alert("Only Admin can upload files."); e.target.value = ''; return; }
+      if (!isAdminUnlocked()) {
+        alert("Access denied: Only Admin can upload new MI Report files.");
+        e.target.value = '';
+        return;
+      }
       if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("PASTE_YOUR")) {
-        alert("Please paste your Google Drive Web App URL first.");
+        alert("Configuration missing: Please paste your Google Drive Web App URL in APPS_SCRIPT_URL.");
         e.target.value = '';
         return;
       }
@@ -623,7 +644,7 @@
       progressBox.classList.remove('hidden');
       progressBar.style.width = '15%';
       progressPercent.innerText = '15%';
-      progressCount.innerText = 'Streaming file...';
+      progressCount.innerText = 'Reading file stream...';
 
       try {
         let isFirstRow = true;
@@ -654,21 +675,21 @@
           await parseCsvStream(file, processRow);
         }
 
-        if (allTrimmedRows.length === 0) throw new Error("No valid rows found in file.");
+        if (allTrimmedRows.length === 0) throw new Error("No valid MI records found in the selected file.");
 
         // 1. Gzip Compress in Browser
         progressBar.style.width = '50%';
         progressPercent.innerText = '50%';
-        progressCount.innerText = `Compressing ${allTrimmedRows.length.toLocaleString()} rows...`;
+        progressCount.innerText = `Compressing ${allTrimmedRows.length.toLocaleString()} records...`;
 
         const payloadJson = JSON.stringify({ headers: trimmedHeaders, rows: allTrimmedRows });
         const gzBase64 = await gzipStringToBase64(payloadJson);
         const compressedMB = ((gzBase64.length * 0.75) / (1024 * 1024)).toFixed(2);
 
-        // 2. Single Upload Request to Google Drive
+        // 2. Upload compressed payload to Google Drive
         progressBar.style.width = '75%';
         progressPercent.innerText = '75%';
-        progressCount.innerText = `Uploading ${compressedMB} MB to Drive...`;
+        progressCount.innerText = `Uploading ${compressedMB} MB to Google Drive...`;
 
         const resp = await fetch(APPS_SCRIPT_URL, {
           method: "POST",
@@ -679,9 +700,9 @@
           })
         });
         const result = await resp.json();
-        if (result.status !== "ok") throw new Error(result.message || "Drive upload failed");
+        if (result.status !== "ok") throw new Error(result.message || "Google Drive upload failed");
 
-        // 3. Local IndexedDB Update
+        // 3. Update local IndexedDB immediately
         if (db) {
           const clearTx = db.transaction("meters", "readwrite");
           clearTx.objectStore("meters").clear();
@@ -697,12 +718,13 @@
           }
         }
 
-        const syncLabel = result.updatedAt || "Uploaded now";
-        localStorage.setItem("lastSyncTime", syncLabel);
+        const serverTimestamp = result.updatedAt || new Date().toLocaleString('en-GB');
+        localStorage.setItem("lastSyncVersion", serverTimestamp);
         progressBar.style.width = '100%';
         progressPercent.innerText = '100%';
         setTimeout(() => progressBox.classList.add('hidden'), 300);
-        setReadyBanner(allTrimmedRows.length, `${syncLabel} (${compressedMB} MB)`);
+        setReadyBanner(allTrimmedRows.length, `${serverTimestamp} (${compressedMB} MB)`);
+        alert(`Upload Complete!\n\n${allTrimmedRows.length.toLocaleString()} records compressed to ${compressedMB} MB and published to Google Drive.`);
 
       } catch (err) {
         statusBox.className = "bg-red-50 border border-red-200 text-red-800 text-xs px-3 py-2 rounded-xl";
@@ -921,7 +943,7 @@
         html5QrCode = new Html5Qrcode("reader");
         await html5QrCode.start({ facingMode: "environment" }, { fps: 20, experimentalFeatures: { useBarCodeDetectorIfSupported: true } }, handleDecoded, () => {});
       } catch (fallbackErr) {
-        alert("Unable to start camera. Please allow camera permission.");
+        alert("Unable to start camera. Please allow camera permission in your browser settings.");
         stopScanner();
       }
     });
